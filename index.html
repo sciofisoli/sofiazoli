@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sofia Zoli – poeta performativa a Bologna</title>
+  <meta name="description" content="Sofia Zoli, poeta performativa a Bologna, ideatrice di Raw Poetry e fondatrice di Bar Croazia. Spettacoli, stampa, contatti.">
+  <meta name="author" content="Sofia Zoli">
+  <meta name="theme-color" content="#C77B6D">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Anteprima di condivisione (WhatsApp, social) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Sofia Zoli">
+  <meta property="og:title" content="Sofia Zoli – poeta performativa">
+  <meta property="og:description" content="Sofia Zoli, poeta performativa a Bologna, ideatrice di Raw Poetry e fondatrice di Bar Croazia. Spettacoli, stampa, contatti.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- DA AGGIUNGERE QUANDO C'È IL DOMINIO (vedi LEGGIMI.md): link canonico, og:url, og:image -->
+
+  <!-- Dati per Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Sofia Zoli",
+        "inLanguage": "it"
+      },
+      {
+        "@type": "Person",
+        "name": "Sofia Zoli",
+        "jobTitle": "Poeta performativa",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bologna"
+        },
+        "birthPlace": {
+          "@type": "Place",
+          "name": "Faenza"
+        },
+        "sameAs": [
+          "https://www.instagram.com/sofiazoli_/"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "name": "Bar Croazia - movimento di poesia con poeti vivi",
+        "url": "https://barcroazia.it/",
+        "founder": {
+          "@type": "Person",
+          "name": "Sofia Zoli"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="salta" href="#contenuto">Salta al contenuto</a>
+
+  <!--
+    COME LEGGERE LE MISURE
+    Ogni elemento ha le sue coordinate su una pagina larga 1440 px:
+    --x = distanza da sinistra, --y = distanza dall'alto,
+    --w = larghezza, --h = altezza, --b = linea su cui "poggiano" le lettere.
+  -->
+
+  <!-- ===================== BARRA DI NAVIGAZIONE ===================== -->
+  <header class="barra-nav">
+    <div class="nav-tela">
+      <div class="nav-rosso" aria-hidden="true"></div>
+      <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">☰</button>
+      <nav aria-label="Sezioni del sito">
+        <ul id="menu">
+          <li><a class="posa" href="#home" style="--x:160; --b:54; --w:57">HOME</a></li>
+          <li><a class="posa" href="#biografia" style="--x:273; --b:54; --w:99">BIOGRAFIA</a></li>
+          <li><a class="posa" href="#spettacoli" style="--x:428; --b:54; --w:111">SPETTACOLI</a></li>
+          <li><a class="posa" href="#progetti" style="--x:594; --b:54; --w:186">PROGETTI E FORMAT</a></li>
+          <li><a class="posa" href="#rassegna" style="--x:829; --b:54; --w:178">RASSEGNA STAMPA</a></li>
+          <li><a class="posa" href="#galleria" style="--x:1052; --b:54; --w:89">GALLERIA</a></li>
+          <li><a class="posa" href="#contatti" style="--x:1184; --b:54; --w:99">CONTATTI</a></li>
+        </ul>
+      </nav>
+      <!-- INSTAGRAM: profilo di Sofia, si apre in una nuova scheda -->
+      <a class="instagram" href="https://www.instagram.com/sofiazoli_/" target="_blank" rel="noopener" aria-label="Profilo Instagram di Sofia Zoli">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="tela" id="contenuto" tabindex="-1">
+
+    <!-- ===================== APERTURA ===================== -->
+    <section class="apertura" aria-label="Presentazione">
+      <div class="zona" id="home" style="--y:0; --h:700"></div>
+      <div class="el sfondo-rosso" aria-hidden="true"></div>
+
+      <div class="el riquadro-nome" style="--x:158; --y:77; --w:200; --h:469"></div>
+      <h1 class="nome">
+        <span class="posa" style="--x:167; --b:147; --w:168">SOFIA</span>
+        <span class="posa" style="--x:167; --b:200; --w:118">ZOLI</span>
+      </h1>
+      <!-- RITRATTO: per cambiarlo sostituisci il file  assets/ritratto.webp  (540 × 912) -->
+      <figure class="el foto ritratto" style="--x:170; --y:229; --w:180; --h:304">
+        <img src="assets/ritratto.webp" width="540" height="912" alt="Ritratto di Sofia Zoli">
+      </figure>
+
+      <div class="el copertina" style="--x:365; --y:77; --w:983; --h:469">
+        <!-- VIDEO DI COPERTINA: file  assets/video-home.mp4  (gira in loop, senza audio) -->
+        <figure class="foto">
+          <video src="assets/video-home.mp4" poster="assets/video-home.jpg" autoplay loop muted playsinline preload="auto"
+                 aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+        </figure>
+        <!-- Testo bianco sopra la foto: ogni <br> è un "a capo" -->
+        <p class="presentazione">Sofia Zoli (2001, Faenza) è poeta performativa,<br>
+          organizzatrice di eventi e divulgatrice.<br>
+          Dal 2025 dirige <em>Bar Croazia</em> a Bologna<br>
+          e dal 2024 il format di poesia in strada<br>
+          <em>Raw Poetry</em>. Dal 2022 partecipa con le sue<br>
+          performance in eventi in tutta Italia.</p>
+      </div>
+    </section>
+
+    <div class="el linea-verticale" aria-hidden="true"></div>
+
+    <!-- ===================== BIOGRAFIA ===================== -->
+    <section aria-labelledby="titolo-biografia">
+      <div class="zona" id="biografia" style="--y:705; --h:1239"></div>
+      <h2 class="titolo" id="titolo-biografia">
+        <span class="posa" style="--x:281; --b:764; --w:212">BIOGRAFIA</span>
+      </h2>
+      <div class="el linea" style="--x:515; --y:747; --w:884" aria-hidden="true"></div>
+      <!-- TESTO BIOGRAFIA: ogni capoverso sta tra <p> e </p>;  <em> = corsivo -->
+      <div class="el testo" style="--x:283; --y:801; --w:646">
+        <p>Sofia Zoli (2001, Faenza) è poeta performativa, organizzatrice di eventi, divulgatrice. Diplomata al Liceo Classico Torricelli Ballardini di Faenza (RA), attualmente si sta specializzando come Event Manager in Exhibition &amp; Conference tourism presso ITS Academy.</p>
+        <p class="stacco">La sua attività come poeta performativa è iniziata nel circuito del Poetry Slam italiano nel 2023, portandola nel 2024 a essere semifinalista in 6 regioni italiane (Liguria, Lombardia, Emilia Romagna, Marche, Toscana, Campania).</p>
+        <p>Con il suo spettacolo <em>L’Ora Dei Ciliegi</em> è stata ospite alla MAB, Maison des Artistes di Bard (Valle D’Aosta) nel 2025 e all’Arena delle Balle di Paglia di Cotignola (RA) nel 2026. Sempre nel 2026 è stata ospite alla residenza Il Rumore delle Pagine ad Alghero con lo spettacolo <em>Siamo gente di provincia che sogna il mare</em>.</p>
+        <p>Ha partecipato nel 2026 con le sue performance al Festival Nazionale dell’Economia Civile per l’Università di Firenze, all’evento del Rotary Club di Milano presso la Fonderia Napoleonica Eugenia, alla <em>Poetry Night</em> a Bologna con il fondatore del Poetry Slam Marc Kelly Smith, Sergio Garau e Simone Azzu, all’evento <em>Crescere a Bologna</em>, promosso dal Comune di Bologna, e come presentatrice del <em>TEDx Faenza</em>.</p>
+        <p class="stacco">Sul piano della direzione artistica, da novembre 2024 è ideatrice e direttrice di Raw Poetry, format di poesia in strada a Bologna, che si tiene ogni lunedì in Piazza Santo Stefano e che nel 2026 ha ottenuto il patrocinio del Comune di Bologna in quanto evento di rilevanza sociale e artistica per la città.</p>
+        <p>È inoltre fondatrice e direttrice di <em>Bar Croazia</em> a Bologna, progetto di poesia underground nato nel 2025 con cui organizza eventi poetici e di ricerca sui linguaggi performativi contemporanei. <em>Bar Croazia</em> è l’ultima e più rilevante esperienza successiva alla fondazione di precedenti collettivi di Poetry Slam, tra cui <em>MeleMarce</em> (2023) su Bologna e un collettivo condiviso con l’attore Giuseppe Armillotta (2024). Ad oggi, Bar Croazia è un progetto di rilevanza nazionale, con riconoscimenti da parte di testate come <em>La Stampa</em>, <em>La Repubblica</em>, <em>L’Avanti!</em> e <em>Radio24</em>.</p>
+        <p>Con Nicole Venturi cura e dirige la fanzine di Bar Croazia.</p>
+        <p class="stacco">Nel campo della divulgazione e organizzazione, nel 2022 ha fondato a Faenza <em>In Bianco - un progetto di cultura scondita</em> e ha operato come volontaria presso CanDischi a Forlì tra il 2022 e il 2023. Ha ideato e condotto il format <em>Tarallucci &amp; Vino</em> presso Kairòs A.P.S. dal 2023 al 2025 per 11 incontri. Tra il 2024 e il 2025 ha organizzato eventi per il Consorzio Faenza C’entro per il festival <em>Martedì d’Estate</em> di Faenza e, nel 2025 e 2026, ha curato la serie di incontri <em>Foglie Come Parole</em> presso l’Arena delle Balle di Paglia a Cotignola, inserendo nel programma artiste e poete di rilevanza internazionale.</p>
+      </div>
+      <!-- VIDEO biografia-1: file  assets/video-biografia-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:991; --y:925; --w:386; --h:422">
+        <video class="pigro" src="assets/video-biografia-1.mp4" poster="assets/video-biografia-1.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli al microfono durante una serata in un locale, poi il pubblico che applaude"></video>
+      </figure>
+      <!-- VIDEO biografia-2: file  assets/video-biografia-2.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:991; --y:1361; --w:386; --h:422">
+        <video class="pigro" src="assets/video-biografia-2.mp4" poster="assets/video-biografia-2.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli canta o recita al microfono sul palco, accompagnata da una band"></video>
+      </figure>
+
+      <!-- CURRICULUM: il file è  assets/curriculum.pdf  (per aggiornarlo sostituiscilo, con lo stesso nome) -->
+      <a class="el pulsante" id="curriculum" href="assets/curriculum.pdf" download="Curriculum Sofia Zoli.pdf" style="--x:187; --y:1798; --w:485; --h:60">
+        <span class="posa" style="--x:203; --b:1840; --w:408">CURRICULUM SCARICABILE</span>
+        <svg class="icona-download" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2v24M11 18l9 9 9-9M2 26v7q0 5 5 5h26q5 0 5-5v-7"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Colonna rossa A, con i versi scritti a mano da Sofia -->
+    <aside class="el colonna" style="--x:1023; --y:609; --w:323; --h:1260">
+      <img class="versi" src="assets/versi-1.png" width="562" height="431" style="--x:20; --y:51; --w:270"
+           alt="Mi chiedi di essere quercia – di crescere alta ma sapresti del tempo che ha voluto la terra a passare l’inverno a salvare i germogli">
+    </aside>
+
+    <!-- ===================== SPETTACOLI ===================== -->
+    <section aria-labelledby="titolo-spettacoli">
+      <div class="zona" id="spettacoli" style="--y:1944; --h:1634"></div>
+      <h2 class="titolo" id="titolo-spettacoli">
+        <span class="posa" style="--x:275; --b:2008; --w:241">SPETTACOLI</span>
+      </h2>
+      <div class="el linea" style="--x:541; --y:1992; --w:876" aria-hidden="true"></div>
+      <!-- TESTI DEGLI SPETTACOLI (scorrono uno sotto l'altro) -->
+      <div class="el testo spettacoli" style="--x:275; --y:2062; --w:628">
+        <h3>L’ORA DEI CILIEGI</h3>
+        <p><em>Corpo, voce, ritmo e parole attraverso cui Sofia Zoli svela la parte di sé più inascoltata, incompresa, intima. Un’esplorazione poetica, attraverso la capacità provocatoria e la forza vitale della scrittura. Non cerca l’assenso del pubblico, ma piuttosto la critica, tenta di offrire immagini nuove e storie personali.</em></p>
+        <p class="firma"><em>MAB, Maison des Artistes di Bard (2025)</em></p>
+        <p class="descrizione">L’Ora dei Ciliegi è uno spettacolo che si muove tra poesia performativa e prosa poetica, componendosi di testi organizzati in modo da costruire davanti all’ascoltatore una struttura paesaggistica del ricordo. La memoria, tra i campi nebbiosi e l’estate torrida della Pianura, diventa onirica fino all’incapacità di distinguere tra realtà e sogno. Una poesia, quella nell’Ora dei Ciliegi, che è la catarsi ultima del dolore, mai esplicito ma sempre soggetto, fino alla rivalsa della primavera.</p>
+
+        <!-- Recensione nella fascia rossa -->
+        <blockquote class="fascia">
+          <p>Il testo di Sofia Zoli, col suo impianto fortemente narrativo, costituisce un punto di inizio perfetto. [...] Il passato storico e il ricordo si sovrappongono in uno scenario che richiama le campagne della bassa, in una stasi in cui la protagonista sembra stare stretta, apparentemente impossibilitata a "crescere alta".</p>
+          <p>Tuttavia, come le piante crescono adeguandosi all’ambiente, anche "l’ora dei ciliegi" di Sofia Zoli si reinventa all’occorrenza senza mai smettere di essere stessa poesia.</p>
+          <p>È un modo reattivo di affrontare il tema della crescita in relazione alla tradizione, che già nel suo aspetto formale rivela il suo contenuto. Questa poesia, infatti, non potrebbe esistere diversamente, proprio perché esiste in tanti modi diversi.</p>
+          <p class="firma">Vallecchi, 2025</p>
+        </blockquote>
+
+        <div class="rientro">
+          <h3 class="mare">SIAMO GENTE DI PROVINCIA CHE SOGNA IL MARE</h3>
+          <p>Siamo gente di provincia che sogna il mare è frutto della Residenza ad Alghero <em>Il Rumore delle Pagine, 2026.</em> Lo spettacolo indaga la natura e l’ambiente circostante attraverso la lente dell’estate, utilizzando la stagione come luogo d’incontro dell’esperienza familiare tra sorelle. La siccità, la sterpaglia prossima all’incendio e la pietra sono elementi che raccontano un rapporto difficile, in un clima sospeso tra passato e presente.</p>
+          <h3 class="impronte">IMPRONTE</h3>
+          <p>IMPRONTE è uno spettacolo scritto per TEDx Faenza, che ripercorre il passaggio tra le varie città italiane a partire da Faenza, Genova, Milano, Firenze, Alghero, Bologna. Il testo, in prosa poetica, racconta il disadattamento della provincia e le sue conseguenze, tra cui l’evoluzione e l’evasione.</p>
+        </div>
+
+        <!-- Poesia: ogni <br> è un "a capo" -->
+        <p class="poesia"><em>Prima di oggi, qui non avevo un volto, non avevo - per quanto ne sapessi -<br>
+          un’inflessione / così ero giovane e senza passati, senza cuori spezzati e il mio nome<br>
+          suonava diverso sul molo e / c’era la tramontana e / fumare era così difficile -<br>
+          ci nascondevamo nei giubbotti per accendere ed io<br>
+          non provenivo <span class="pausa"></span> e non avevo paura<br>
+          di quello che avresti detto di me / di tutto quello che avevi detto di me<br>
+          e teneramente qualcuno mi stringeva il giubbotto e mi diceva<br>
+          Sofia, che bel nome che hai.</em></p>
+        <p class="firma fonte"><em>CAPITOLO 2, GENOVA - IMPRONTE TEDx Faenza</em></p>
+      </div>
+      <!-- VIDEO spettacolo-1: file  assets/video-spettacolo-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:1001; --y:1962; --w:381; --h:488">
+        <video class="pigro" src="assets/video-spettacolo-1.mp4" poster="assets/video-spettacolo-1.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli seduta in scena mentre recita al microfono"></video>
+      </figure>
+      <!-- VIDEO ALL'APERTO: file  assets/video-eventi.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:1001; --y:2467; --w:381; --h:462">
+        <video class="pigro" src="assets/video-eventi.mp4" poster="assets/video-eventi.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli legge al microfono all'aperto"></video>
+      </figure>
+      <!-- VIDEO TEDx: file  assets/video-tedx.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:1001; --y:2947; --w:381; --h:503">
+        <video class="pigro" src="assets/video-tedx.mp4" poster="assets/video-tedx.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli sul palco di TEDx Faenza"></video>
+      </figure>
+    </section>
+
+    <!-- Colonna rossa B, con i versi scritti a mano da Sofia -->
+    <aside class="el colonna" style="--x:1031; --y:3577; --w:322; --h:1388">
+      <img class="versi" src="assets/versi-2.png" width="565" height="277" style="--x:27; --y:1226; --w:257"
+           alt="Tu, questa campagna la guarderesti da fuori non coglieresti neppure un fiore.">
+    </aside>
+
+    <!-- ===================== PROGETTI E FORMAT ===================== -->
+    <section aria-labelledby="titolo-progetti">
+      <div class="zona" id="progetti" style="--y:3578; --h:1417"></div>
+      <h2 class="titolo" id="titolo-progetti">
+        <span class="posa" style="--x:275; --b:3640; --w:199">PROGETTI</span>
+        <span class="posa" style="--x:275; --b:3676; --w:165">FORMAT</span>
+      </h2>
+      <div class="el linea" style="--x:495; --y:3626; --w:929" aria-hidden="true"></div>
+      <!-- TESTI DI PROGETTI E FORMAT: <h3> è il sottotitolo, <p> il testo -->
+      <div class="el testo progetti" style="--x:274; --y:3739; --w:629">
+        <h3><a href="https://barcroazia.it/" target="_blank" rel="noopener">BAR CROAZIA - MOVIMENTO DI POESIA CON POETI VIVI</a></h3>
+        <p>Fonda <em>Bar Croazia - movimento di poesia con poeti vivi</em> a Bologna nel 2025. Il progetto si configura come luogo itinerante di incontro e di poesia underground, incentrato sull’organizzazione di Poetry Slam, eventi di divulgazione letteraria e il format di poesia in strada <em>Raw Poetry</em>, che si svolge stabilmente ogni lunedì sera in Piazza Santo Stefano a partire dal 2024. Il principio cardine del progetto è l’inclusione attraverso la poesia, obiettivo perseguito concretamente sia tramite la pianificazione di eventi gratuiti e a libera partecipazione accessibili a chiunque, sia attraverso la creazione di una fanzine autoprodotta che accoglie e valorizza i contributi testuali e gli interventi di tutti coloro che desiderano farne parte.</p>
+        <h3>IN BIANCO - UN PROGETTO DI CULTURA SCONDITA</h3>
+        <p>Fonda <em>In Bianco - progetto di cultura scondita</em> a Faenza nel 2022. Il progetto si è concluso nel 2026, ma per l’intera sua esistenza si è strutturato come un percorso indipendente dedicato alla divulgazione letteraria e alla realizzazione di serate di cultura. Il progetto si è sviluppato sul territorio attraverso incontri tematici autonomi dedicati a figure della filosofia, della letteratura classica e della storia, ampliando successivamente il proprio raggio d’azione attraverso la creazione, la conduzione e l’integrazione di format specifici legati alla convivialità e all’intrattenimento culturale come la rassegna <em>Tarallucci &amp; Vino</em>.</p>
+        <h3>RAW POETRY - PAROLE IN STRADA</h3>
+        <p>È ideatrice e direttrice di Raw Poetry, format di poesia underground in strada, nel 2024 a Bologna: da novembre 2024 Raw Poetry si tiene ogni lunedì sera nella cornice di Piazza Santo Stefano. Concepito come un appuntamento ad alta voce e a libera partecipazione, il format sperimenta l’espressione poetica e performativa all’interno dello spazio cittadino, configurandosi come un rito collettivo in grado di radunare centinaia di persone e ottenendo nel 2026 il patrocinio del Comune di Bologna in quanto evento di rilevanza artistica e sociale per la città.</p>
+        <h3>TARALLUCCI E VINO</h3>
+        <p>Ideatrice e direttrice di Tarallucci &amp; Vino, format ideato nel 2023 presso Kairòs A.P.S. a Faenza che si sviluppa per un totale di undici appuntamenti fino al 2025. È un format dove si incontrano nella stessa serata musicisti, performer, poete, registi e divulgatori, offrendo al pubblico una successione di interventi artistici e ospitando esponenti del panorama culturale locale e nazionale.</p>
+        <h3>PROGETTO DI DIVULGAZIONE</h3>
+        <p>Dirige, dalla ricerca alla presentazione, il format di divulgazione che si compone di una serie di appuntamenti e cicli divulgativi a tema letterario su Faenza e Bologna. Tra gli incontri realizzati all’interno di questo specifico format si annoverano le serate dedicate ad Alda Merini, Seneca e Marco Aurelio, i focus su Ludovico Ariosto, l’analisi del Libro della Genesi e il racconto del mito di Orfeo ed Euridice, fino agli appuntamenti su Machiavelli e sul cinema delle origini presso CanDischi, estendendosi infine con i cicli dedicati ad Antigone e all’Iliade organizzati presso il Podere La Berta. A Bologna, presso la Cantina Letteraria, comprende le serate di divulgazione su Cesare Pavese e Dino Campana.</p>
+      </div>
+      <!-- VIDEO progetto-1: file  assets/video-progetto-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:998; --y:3700; --w:381; --h:423">
+        <video class="pigro" src="assets/video-progetto-1.mp4" poster="assets/video-progetto-1.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Una serata di poesia in strada sotto i portici, con il pubblico seduto in cerchio"></video>
+      </figure>
+      <!-- VIDEO progetto-2: file  assets/video-progetto-2.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:998; --y:4136; --w:381; --h:423">
+        <video class="pigro" src="assets/video-progetto-2.mp4" poster="assets/video-progetto-2.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Il pubblico di una serata di poesia in un locale"></video>
+      </figure>
+    </section>
+
+    <!-- ===================== RASSEGNA STAMPA ===================== -->
+    <section aria-labelledby="titolo-rassegna">
+      <div class="zona" id="rassegna" style="--y:4995; --h:849"></div>
+      <h2 class="titolo" id="titolo-rassegna">
+        <span class="posa" style="--x:298; --b:5055; --w:218">RASSEGNA</span>
+        <span class="posa" style="--x:298; --b:5091; --w:160">STAMPA</span>
+      </h2>
+      <div class="el linea" style="--x:527; --y:5040; --w:858" aria-hidden="true"></div>
+      <!--
+        ARTICOLI: ogni riga è un articolo.
+        <strong>TESTATA</strong>, titolo   poi, dentro <time>, la data. href="..." è l'indirizzo.
+        I primi 7 si vedono subito; quelli con class="altro" compaiono con le freccette.
+        Le righe si dispongono da sole una sotto l'altra.
+      -->
+      <ul class="el rassegna" id="elenco-rassegna" style="--x:214; --y:5130; --w:697">
+        <li><a class="barra" href="https://drive.google.com/file/d/1Ru7zytAgvBdWPOMrz7ihlxbDJOB3VtJ_/view?usp=drive_link" target="_blank" rel="noopener"><span><strong>La Stampa</strong>, La poesia riempie la piazza</span> <time datetime="2026-05-30">30 maggio 2026</time></a></li>
+        <li><a class="barra" href="https://drive.google.com/file/d/1PKE--Eo6trgsIPHkHVe4CZoUZ7SNAR-Y/view?usp=drive_link" target="_blank" rel="noopener"><span><strong>Venerdì di Repubblica</strong>, La setta dei poeti che rinasce a primavera</span> <time datetime="2026-03-27">27 marzo 2026</time></a></li>
+        <li><a class="barra" href="https://vallecchipoesia.it/content/corpo-e-voce-%E2%80%93-sofia-zoli" target="_blank" rel="noopener"><span><strong>Vallecchi</strong>, Corpo e voce - Sofia Zoli</span> <time datetime="2025-10-26">26 ottobre 2025</time></a></li>
+        <li><a class="barra" href="https://www.youtube.com/shorts/kUYE4-iikMA" target="_blank" rel="noopener"><span><strong>Radio24</strong>, Intervista per il programma “Non mi capisci”</span> <time datetime="2025-12-02">2 dicembre 2025</time></a></li>
+        <li><a class="barra" href="https://avantionline.it/la-parola-in-piazza-il-sottobosco-poetico-di-bologna-dagli-anni-90-a-oggi-e-il-confronto-con-milano-e-roma/" target="_blank" rel="noopener"><span><strong>Avanti!</strong>, La parola in piazza: il sottobosco poetico di Bologna dagli anni ’90 a oggi</span> <time datetime="2026-11-10">10 novembre 2026</time></a></li>
+        <li><a class="barra" href="https://corrieredibologna.corriere.it/notizie/cronaca/25_ottobre_22/bologna-il-rito-collettivo-della-poesia-in-piazza-santo-stefano-prima-un-salto-al-bar-vicino-e-poi-ci-si-siede-per-terra-1c55092d-7cce-44c4-9b37-92562f0a4xlk.shtml" target="_blank" rel="noopener"><span><strong>Corriere di Bologna</strong>, Raw Poetry</span> <time datetime="2025-10-22">22 ottobre 2025</time></a></li>
+        <li><a class="barra" href="https://poesiainverso.com/2026/01/22/le-regole-del-gioco-stanno-cambiando-bar-croazia/" target="_blank" rel="noopener"><span><strong>Inverso Giornale di Poesia</strong>, Le regole del gioco stanno cambiando</span> <time datetime="2026-01-22">22 gennaio 2026</time></a></li>
+        <li class="altro"><a class="barra" href="https://www.ilrestodelcarlino.it/ravenna/cronaca/tedx-al-cinema-sarti-nel-9502c0f3" target="_blank" rel="noopener"><span><strong>Resto del Carlino</strong>, TEDx Faenza</span> <time datetime="2026-11-26">26 novembre 2026</time></a></li>
+        <li class="altro"><a class="barra" href="https://www.lipslam.it/intervista-a-sofia-zoli/" target="_blank" rel="noopener"><span><strong>Lega Italiana Poetry Slam</strong>, Intervista</span> <time datetime="2025-01-19">19 gennaio 2025</time></a></li>
+        <li class="altro"><a class="barra" href="https://aboutbologna.it/in-nome-dellanarchia-poetica-duocane-porta-raw-poetry-e-poetry-slam-nei-locali-e-nelle-piazze-di-bologna/" target="_blank" rel="noopener"><span><strong>About Bologna</strong>, In nome dell'Anarchia Poetica</span> <time datetime="2025-01-30">30 gennaio 2025</time></a></li>
+        <li class="altro"><a class="barra" href="https://bologna.repubblica.it/cronaca/2024/11/17/news/poetry_slam_duocane_poesia_santo_stefano_bar_maurizio_giuseppe_armillotta_sofia_zoli-423637844/" target="_blank" rel="noopener"><span><strong>La Repubblica Bologna</strong>, Raw Poetry</span> <time datetime="2024-11-17">17 novembre 2024</time></a></li>
+        <li class="altro"><a class="barra" href="https://www.settesere.it/it/notizie-emilia-romagna-la-faentina-sofia-zoli-volevo-essere-solo-ascoltata-cosi-e-nata-la-cultura-in-bianco-scondita-n36322.php" target="_blank" rel="noopener"><span><strong>Settesere</strong>, In Bianco</span> <time datetime="2022-11-08">8 novembre 2022</time></a></li>
+      </ul>
+      <button class="el freccette" type="button" id="altri-articoli" aria-expanded="false" aria-controls="elenco-rassegna"
+              aria-label="Mostra gli altri articoli" style="--x:512; --w:100; --h:42">
+        <svg viewBox="0 0 44 30" aria-hidden="true"><path d="M6 4l16 10L38 4M6 16l16 10L38 16"/></svg>
+      </button>
+      <!-- VIDEO RASSEGNA: file  assets/video-rassegna.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
+      <figure class="el foto" style="--x:998; --y:5097; --w:382; --h:505">
+        <video class="pigro" src="assets/video-rassegna.mp4" poster="assets/video-rassegna.jpg" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Pubblico seduto ai tavolini durante un evento del GreenLoop Festival"></video>
+      </figure>
+    </section>
+
+    <!-- Galleria e Contatti si spostano insieme quando si apre la rassegna -->
+    <div class="sotto">
+    <!-- ===================== GALLERIA ===================== -->
+    <section aria-labelledby="titolo-galleria">
+      <div class="zona" id="galleria" style="--y:5844; --h:298"></div>
+      <h2 class="titolo" id="titolo-galleria">
+        <span class="posa" style="--x:280; --b:5902; --w:192">GALLERIA</span>
+      </h2>
+      <div class="el linea sottile" style="--x:499; --y:5886; --w:855" aria-hidden="true"></div>
+      <a class="el pulsante" id="vedi-foto" href="galleria.html" style="--x:214; --y:5934; --w:292; --h:74">
+        <span class="posa" style="--x:236; --b:5988; --w:245">VEDI LE FOTO</span>
+      </a>
+    </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== CONTATTI: fascia finale, larga quanto lo schermo ===================== -->
+  <!-- CONTATTI: per cambiarli modifica sia l'indirizzo in href="..." sia la scritta visibile.
+           L'indirizzo Instagram compare anche nell'icona del menu, in cima al file. -->
+  <footer class="piede" id="contatti" aria-labelledby="titolo-contatti">
+    <div class="interno">
+      <h2 id="titolo-contatti">CONTATTI</h2>
+      <ul>
+          <li><a href="mailto:sofiazolipoetry@gmail.com">sofiazolipoetry@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/sofiazoli_/" target="_blank" rel="noopener" aria-label="Instagram: sofiazoli_"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>sofiazoli_</span></a></li>
+        </ul>
+    </div>
+    <p class="credito">SITO WEB SVILUPPATO DA MICHELE MARMO</p>
+  </footer>
+
+  <!-- ===================== RICHIESTA PRIMA DI SCARICARE IL CURRICULUM ===================== -->
+  <dialog id="chiedi-curriculum" class="piccola" aria-labelledby="domanda-curriculum">
+    <div class="finestra">
+      <p id="domanda-curriculum">Vuoi scaricare il curriculum di Sofia Zoli? (PDF, 300 KB)</p>
+      <div class="risposte">
+        <a href="assets/curriculum.pdf" download="Curriculum Sofia Zoli.pdf">Scarica</a>
+        <button type="button">Annulla</button>
+      </div>
+    </div>
+  </dialog>
+
+  <a class="torna-su" href="#home" aria-label="Torna in cima alla pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
