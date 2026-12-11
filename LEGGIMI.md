@@ -118,3 +118,5 @@ Poi si crea `sitemap.xml` e si aggiunge a `robots.txt` la riga `Sitemap: https:/
 Contiene tutto ciò che NON serve al sito online: `backup/` (versioni precedenti), `originali_video/` (video grandi originali, anche 200 MB), `prompt/`, `rapporti_e_note/`, `riferimenti_e_wireframe/`, `materiali_di_lavoro/`.
 **Non va pubblicata.** Prima di eliminarla assicurati di avere gli originali video anche altrove (Drive o disco esterno).
 Per pubblicare si caricano solo: `index.html`, `galleria.html`, `404.html`, `css/`, `js/`, `assets/`, `favicon.svg`, `apple-touch-icon.png`, `robots.txt`.
+
+<!-- prova di pubblicazione: 11 dicembre 2026 -->
