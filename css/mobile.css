@@ -27,6 +27,8 @@
   --m-barra: calc(var(--m-barra-h) + env(safe-area-inset-top, 0px));
   --m-rosa: #C77B6D;
   --m-grigio: #282727;
+  /* grigio dei corsivi (citazioni, firme, poesia) nella pagina Spettacoli: contrasto sul bianco ≈4,7:1 */
+  --grigio-corsivo: #737373;
   /* margine laterale: circa 5% della larghezza, più le aree sicure dell'iPhone */
   --m-lat: max(5vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 }
@@ -42,7 +44,7 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
 #m :focus-visible { outline: 3px solid var(--m-rosa); outline-offset: 2px; }
 #m .m-copertina :focus-visible { outline-color: #fff; }
 
-.m-salta { position: fixed; left: 12px; top: -80px; z-index: var(--z-home); padding: 12px 18px; background: #000; color: #fff; font-size: 16px; text-decoration: none; }
+.m-salta { position: fixed; left: 12px; top: -80px; z-index: var(--z-barra); padding: 12px 18px; background: #000; color: #fff; font-size: 16px; text-decoration: none; }
 .m-salta:focus { top: 12px; }
 
 .m-pagina { background: #fff; }
@@ -86,12 +88,9 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
 }
 .m-sottomenu a:active, .m-menu a:active { opacity: .6; }
 
-/* Comando "avvia/ferma il video" (pagina spettacoli) */
-.m-play { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 10px 0 0 var(--m-lat); padding: 0; border: 0; background: none; color: #fff; }
+/* Icona sotto il sottomenu di Spettacoli: porta al canale YouTube di Sofia Zoli (si apre in una nuova scheda) */
+.m-play { text-decoration: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 10px 0 0 var(--m-lat); padding: 0; border: 0; background: none; color: #fff; }
 .m-play svg { width: 28px; height: 28px; }
-.m-play .i-pausa { display: none; }
-.m-play.m-in-corso .i-play { display: none; }
-.m-play.m-in-corso .i-pausa { display: inline; }
 
 /* ---------- 4. Home ---------- */
 /* Colonna unica: nome → menu → icona → testo. Se lo schermo è basso la spaziatura si riduce con gradualità, e se non basta la home scorre. */
@@ -131,12 +130,21 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
 .m-sub a { display: inline-block; padding: 13px 0; margin: -13px 0; color: inherit; text-decoration: none; }   /* area di tocco di almeno 44px senza spostare il testo */
 .m-parte { margin: 0 0 2em; scroll-margin-top: 16px; }
 .m-bio { scroll-margin-top: 16px; }
-.m-corsivo, .m-recensione { font-style: italic; color: var(--m-grigio); }
-.m-recensione { margin: 0 0 1em; padding: 0; }
-.m-contenuto .m-firma { text-align: right; font-size: 14px; color: var(--m-grigio); }
-.m-poesia { text-align: center !important; font-style: italic; color: var(--m-grigio); hyphens: none !important; margin-top: 1.6em !important; }
+/* SPETTACOLI – formattazione dei testi (come nel wireframe v3):
+   • titolo dello spettacolo: rosa (.m-sub);  • descrizione: nero, normale, a sinistra (paragrafo normale);
+   • citazioni e recensioni (<blockquote class="m-citazione">): corsivo grigio, a sinistra;
+   • firma (<footer class="m-firma"><cite>…): stesso stile e stesso margine sinistro per MAB e Vallecchi,
+     sulla riga sotto la citazione, con circa 1em di stacco sopra e sotto;
+   • TUTTI i corsivi di questa pagina (<em>, <i>, <cite>) sono grigi, anche quelli dentro un paragrafo nero;
+   • poesia di IMPRONTE: centrata, corsivo grigio, le righe sono quelle del testo (ogni <br> è un "a capo" voluto). */
+#m-spettacoli em, #m-spettacoli i, #m-spettacoli cite { font-style: italic; color: var(--grigio-corsivo); }
+.m-citazione { margin: 0 0 1em; padding: 0; font-style: italic; color: var(--grigio-corsivo); }
+.m-citazione p { font-style: italic; color: var(--grigio-corsivo); }
+.m-citazione .m-firma { margin: 1em 0; padding: 0; font-size: inherit; line-height: inherit; text-align: left; font-style: italic; color: var(--grigio-corsivo); }
+.m-citazione > p:last-of-type:not(:last-child) { margin-bottom: 0; }
+.m-poesia { text-align: center !important; font-style: italic; color: var(--grigio-corsivo); hyphens: none !important; text-wrap: wrap !important; margin-top: 1.6em !important; }
 .m-poesia .pausa { display: inline-block; width: 3em; }
-.m-contenuto .m-fonte { text-align: center; }
+.m-contenuto .m-fonte { text-align: center; font-style: italic; color: var(--grigio-corsivo); }
 /* pulsante curriculum: rosa, bordo nero, testo bianco, icona a destra */
 .m-pulsante {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 58%; min-width: 232px; min-height: 44px; margin: 1.6em 0 0 auto; padding: 8px 12px;
@@ -252,4 +260,4 @@ a[x-apple-data-detectors], #m a[x-apple-data-detectors] { color: inherit !import
 
 /* Testi allineati a sinistra: ritorni a capo più armoniosi (miglioramento graduale: se il browser non lo supporta non cambia nulla di grave) */
 .m-presentazione, .m-anteprima { text-wrap: pretty; }
-.m-sub, .m-firma, .m-poesia, .m-fonte, .m-titolo, .m-credito, .pagina-galleria .scatto figcaption { text-wrap: balance; }
+.m-sub, .m-fonte, .m-titolo, .m-credito, .pagina-galleria .scatto figcaption { text-wrap: balance; }

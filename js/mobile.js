@@ -80,7 +80,7 @@
     scarica: iconaDa('#curriculum svg'),
     freccette: iconaDa('#altri-articoli svg'),
     busta: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5h17v13h-17z M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="i-play" d="M10 8l6 4-6 4z" fill="currentColor"/><path class="i-pausa" d="M9.5 8v8M14.5 8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg>'
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>'
   };
 
   /* Il tag <video> si scrive TUTTO in una volta, con gli attributi dentro il codice (Safari li legge
@@ -143,7 +143,10 @@
     const firmaMab = s.querySelector('h3 + p + p.firma');
     const descr = el('p.descrizione');
     const recens = el('blockquote.fascia');
-    const rec = recens ? qa('p', recens).map(p => `<p class="${p.classList.contains('firma') ? 'm-firma' : ''}">${senzaACapo(p.innerHTML)}</p>`).join('') : '';
+    /* Recensione: i paragrafi sono il testo; la firma ("Vallecchi, 2025") diventa un <footer> con <cite>, come quella del MAB */
+    const rec = recens ? qa('p', recens).filter(p => !p.classList.contains('firma')).map(p => `<p>${senzaACapo(p.innerHTML)}</p>`).join('') : '';
+    const firmaRec = recens && recens.querySelector('p.firma');
+    const firma = e => `<footer class="m-firma"><cite>${e ? senzaACapo(e.textContent) : ''}</cite></footer>`;
     const rientro = el('.rientro');
     const mare = rientro.querySelector('h3.mare'), pMare = mare.nextElementSibling;
     const imp = rientro.querySelector('h3.impronte'), pImp = imp.nextElementSibling;
@@ -151,16 +154,15 @@
     const titoloCiliegi = s.querySelector('h3');
     return `<section class="m-pagina" data-pagina="spettacoli" id="m-spettacoli" aria-labelledby="m-t-spettacoli" hidden>
       ${copertina('spettacoli', titolo('spettacoli', ['SPETTACOLI']),
-        sottomenu('spettacoli') + `<button class="m-play" type="button" aria-label="Avvia/ferma il video" aria-pressed="true">${ICONE.play}</button>`)}
+        sottomenu('spettacoli') + `<a class="m-play" href="https://www.youtube.com/@sofiazoli_" target="_blank" rel="noopener" aria-label="Canale YouTube di Sofia Zoli (si apre in una nuova scheda)">${ICONE.play}</a>`)}
       <div class="m-contenuto">
         <section class="m-parte" id="m-spettacoli-ciliegi">${h(titoloCiliegi)}
-          <p class="m-corsivo">${senzaACapo(intro.innerHTML)}</p>
-          <p class="m-firma">${firmaMab ? senzaACapo(firmaMab.innerHTML) : ''}</p>
-          <blockquote class="m-recensione">${rec}</blockquote>
+          <blockquote class="m-citazione"><p>${senzaACapo(intro.innerHTML)}</p>${firma(firmaMab)}</blockquote>
+          <blockquote class="m-citazione">${rec}${firma(firmaRec)}</blockquote>
           <p>${senzaACapo(descr.innerHTML)}</p></section>
         <section class="m-parte" id="m-spettacoli-mare">${h(mare)}<p>${senzaACapo(pMare.innerHTML)}</p></section>
         <section class="m-parte" id="m-spettacoli-impronte">${h(imp)}<p>${senzaACapo(pImp.innerHTML)}</p>
-          <p class="m-poesia">${poesia.innerHTML}</p><p class="m-firma m-fonte">${fonte ? senzaACapo(fonte.innerHTML) : ''}</p></section>
+          <p class="m-poesia">${poesia.innerHTML}</p><p class="m-fonte">${fonte ? senzaACapo(fonte.innerHTML) : ''}</p></section>
       </div></section>`;
   }
 
@@ -249,21 +251,19 @@
        si aspetta un tocco dell'utente.
      • Il tocco su una voce di menu avvia il video della pagina di destinazione NELLO STESSO tocco
        (funziona anche in "Risparmio energia").
-     • Con "Meno movimento", "Risparmio dati" o rete 2G: nessun video, resta l'immagine di attesa.
+     • Tutti i video partono da soli. Solo con "Riduci movimento" attivo nel telefono resta l'immagine di attesa.
      • Pagina in secondo piano (visibilitychange): tutto in pausa; al ritorno riparte solo ciò che si vede.
      • Al massimo un video in riproduzione alla volta (durante il cambio pagina, il vecchio è già fermo). */
   const video = (() => {
-    const stato = {};            // per ogni pagina: { el, visibile, rifiutato, fermatoDaUtente }
+    const stato = {};            // per ogni pagina: { el, visibile, rifiutato }
     let aperta = null, gestoFatto = false, osservatore;
 
     function inizia() {
       PAGINE.forEach(n => {
         const el = q(`.m-video[data-pagina="${n}"]`);
-        stato[n] = { el, visibile: false, rifiutato: false, fermatoDaUtente: false };
+        stato[n] = { el, visibile: false, rifiutato: false };
         el.defaultMuted = true; el.muted = true; el.playsInline = true;
         el.addEventListener('canplay', esamina);
-        el.addEventListener('playing', aggiornaComando);
-        el.addEventListener('pause', aggiornaComando);
       });
       osservatore = new IntersectionObserver(voci => {
         voci.forEach(v => { stato[v.target.dataset.pagina].visibile = v.isIntersecting; });
@@ -275,7 +275,8 @@
       document.addEventListener('visibilitychange', () => { if (document.hidden) pausaTutti(); else esamina(); });
       menoMovimento.addEventListener('change', () => { if (menoMovimento.matches) PAGINE.forEach(scarica); else esamina(); });
     }
-    const consentiti = () => !(menoMovimento.matches || (connessione && (connessione.saveData || /^(slow-)?2g$/.test(connessione.effectiveType || ''))));
+    /* Tutti i video partono da soli (i file sono leggeri). L'unica eccezione è chi ha attivato "Riduci movimento" nel telefono. */
+    const consentiti = () => !menoMovimento.matches;
 
     function carica(n) {
       const s = stato[n], f = COPERTINE[n].file;
@@ -293,7 +294,7 @@
 
     function avvia(n) {
       const s = stato[n], el = s.el;
-      if (!el.paused || s.fermatoDaUtente) return;
+      if (!el.paused) return;
       if (s.rifiutato && !gestoFatto) return;           // già rifiutato: si aspetta un tocco
       const p = el.play();
       if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') s.rifiutato = true; });
@@ -304,7 +305,7 @@
       PAGINE.forEach(n => {
         const s = stato[n];
         if (n !== aperta) { if (s.el.getAttribute('src')) scarica(n); return; }
-        if (!consentiti() && !s.richiestoDaUtente) return;                 // resta l'immagine di attesa
+        if (!consentiti()) return;                 // resta l'immagine di attesa
         if (n === 'home' && !paginaDisegnata) return;
         carica(n);
         if (s.visibile && s.el.readyState >= 3) avvia(n); else if (!s.visibile && !s.el.paused) s.el.pause();
@@ -318,12 +319,6 @@
     let paginaDisegnata = false;
     function ready() { paginaDisegnata = true; esamina(); }
 
-    function aggiornaComando() {
-      const b = q('.m-play'); if (!b) return;
-      const el = stato.spettacoli.el, inCorso = !el.paused;
-      b.setAttribute('aria-pressed', String(inCorso));
-      b.classList.toggle('m-in-corso', inCorso);
-    }
     return {
       inizia, ready,
       apri(nome) { aperta = nome; esamina(); },
@@ -333,13 +328,6 @@
         gestoFatto = true; stato[nome].rifiutato = false;
         carica(nome);
         stato[nome].el.play().catch(() => {});
-      },
-      /* Comando "play/stop" della pagina spettacoli: il video si avvia o si ferma per scelta dell'utente */
-      alterna(nome) {
-        const s = stato[nome];
-        if (s.el.paused) { s.fermatoDaUtente = false; s.richiestoDaUtente = true; gestoFatto = true; s.rifiutato = false; carica(nome); s.el.play().catch(() => {}); }
-        else { s.fermatoDaUtente = true; s.el.pause(); }
-        aggiornaComando();
       }
     };
   })();
@@ -386,8 +374,6 @@
       fr.setAttribute('aria-label', aperto ? 'Nascondi gli altri articoli' : 'Mostra gli altri articoli');
     });
 
-    // Spettacoli: comando che avvia o ferma il video di copertina
-    q('.m-play').addEventListener('click', () => video.alterna('spettacoli'));
   }
 
   /* ---------- Avvio ---------- */
