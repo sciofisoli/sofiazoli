@@ -80,7 +80,9 @@
     scarica: iconaDa('#curriculum svg'),
     freccette: iconaDa('#altri-articoli svg'),
     busta: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5h17v13h-17z M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>'
+    /* Icona "video" in stile YouTube, tutta bianca: rettangolo arrotondato 28x20 pieno con il triangolo play ritagliato (si vede il video dietro).
+       Scelta: pieno + triangolo ritagliato è la versione più leggibile sul video. Non è il logo ufficiale. */
+    play: '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 0h14a7 7 0 0 1 7 7v6a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zM11 5.2v9.6L19.2 10z"/></svg>'
   };
 
   /* Il tag <video> si scrive TUTTO in una volta, con gli attributi dentro il codice (Safari li legge
@@ -104,9 +106,10 @@
   function titolo(nome, righe) {
     return `<h2 class="m-titolo" id="m-t-${nome}" tabindex="-1"><span class="m-righe">${righe.map(r => `<span>${r}</span>`).join('')}</span><i class="m-linea" aria-hidden="true"></i></h2>`;
   }
-  function sottomenu(nome) {
+  function sottomenu(nome, extra) {
+    /* "extra" (per Spettacoli: l'icona YouTube) sta DENTRO il blocco, così la linea bianca arriva fino ad essa */
     return `<nav class="m-sottomenu" aria-label="Parti della pagina ${nome}"><ul>${SOTTOMENU[nome].map(([et, id]) =>
-      `<li><a href="#m-${nome}-${id}" data-vai="m-${nome}-${id}"${id === 'curriculum' ? ' data-curriculum' : ''}>${et}</a></li>`).join('')}</ul></nav>`;
+      `<li><a href="#m-${nome}-${id}" data-vai="m-${nome}-${id}"${id === 'curriculum' ? ' data-curriculum' : ''}>${et}</a></li>`).join('')}</ul>${extra || ''}</nav>`;
   }
 
   /* HOME: nome, menu, Instagram e testo di presentazione, tutti in una colonna */
@@ -154,12 +157,12 @@
     const titoloCiliegi = s.querySelector('h3');
     return `<section class="m-pagina" data-pagina="spettacoli" id="m-spettacoli" aria-labelledby="m-t-spettacoli" hidden>
       ${copertina('spettacoli', titolo('spettacoli', ['SPETTACOLI']),
-        sottomenu('spettacoli') + `<a class="m-play" href="https://www.youtube.com/@sofiazoli_" target="_blank" rel="noopener" aria-label="Canale YouTube di Sofia Zoli (si apre in una nuova scheda)">${ICONE.play}</a>`)}
+        sottomenu('spettacoli', `<a class="m-play" href="https://www.youtube.com/@sofiazoli_" target="_blank" rel="noopener" aria-label="Canale YouTube di Sofia Zoli (si apre in una nuova scheda)">${ICONE.play}</a>`))}
       <div class="m-contenuto">
         <section class="m-parte" id="m-spettacoli-ciliegi">${h(titoloCiliegi)}
           <blockquote class="m-citazione"><p>${senzaACapo(intro.innerHTML)}</p>${firma(firmaMab)}</blockquote>
-          <blockquote class="m-citazione">${rec}${firma(firmaRec)}</blockquote>
-          <p>${senzaACapo(descr.innerHTML)}</p></section>
+          <p>${senzaACapo(descr.innerHTML)}</p>
+          <blockquote class="m-citazione">${rec}${firma(firmaRec)}</blockquote></section>
         <section class="m-parte" id="m-spettacoli-mare">${h(mare)}<p>${senzaACapo(pMare.innerHTML)}</p></section>
         <section class="m-parte" id="m-spettacoli-impronte">${h(imp)}<p>${senzaACapo(pImp.innerHTML)}</p>
           <p class="m-poesia">${poesia.innerHTML}</p><p class="m-fonte">${fonte ? senzaACapo(fonte.innerHTML) : ''}</p></section>
