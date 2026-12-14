@@ -7,10 +7,12 @@
   <meta name="description" content="Sofia Zoli, poeta performativa a Bologna, ideatrice di Raw Poetry e fondatrice di Bar Croazia. Spettacoli, stampa, contatti.">
   <meta name="author" content="Sofia Zoli">
   <meta name="theme-color" content="#C77B6D">
+  <script>document.documentElement.classList.add(matchMedia('(max-width: 767px), (max-width: 1000px) and (max-height: 500px)').matches ? 'mobile' : 'desktop');</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- Telefono: l'immagine di attesa della home è la prima cosa che si vede, quindi si scarica subito e con priorità alta -->
-  <link rel="preload" as="image" href="assets/video-home-m.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/video-home-m2.webp" media="(max-width: 767px), (max-width: 1000px) and (max-height: 500px)" fetchpriority="high">
+  <link rel="preload" as="script" href="js/mobile.js" media="(max-width: 767px), (max-width: 1000px) and (max-height: 500px)">
   <!-- Senza JavaScript i video non partono: resta almeno l'immagine di attesa -->
   <noscript><style>
     video { background: center / cover no-repeat; }
@@ -73,18 +75,10 @@
   }
   </script>
   <link rel="stylesheet" href="css/style.css">
+  <!-- Versione telefono: tutte le regole del telefono stanno SOLO in questo file -->
+  <link rel="stylesheet" href="css/mobile.css" media="(max-width: 767px), (max-width: 1000px) and (max-height: 500px)">
 </head>
 <body>
-  <script>
-    /* Solo telefono: sceglie subito la schermata da mostrare, prima che la pagina compaia
-       (così non si vede per un attimo tutto il contenuto e poi il "salto"). Sopra i 767px non fa nulla. */
-    (function () {
-      if (!matchMedia('(max-width: 767px)').matches) return;
-      var n = location.hash.slice(1);
-      if (['home', 'biografia', 'spettacoli', 'progetti', 'rassegna', 'contatti'].indexOf(n) < 0) n = 'home';
-      document.body.setAttribute('data-schermata', n);
-    })();
-  </script>
 
   <a class="salta" href="#contenuto">Salta al contenuto</a>
 
@@ -140,8 +134,8 @@
       <div class="el copertina" style="--x:365; --y:77; --w:983; --h:469">
         <!-- VIDEO DI COPERTINA: file  assets/video-home.mp4  (gira in loop, senza audio) -->
         <figure class="foto">
-          <video data-src="assets/video-home.mp4" data-src-m="assets/video-home-m.mp4" data-poster="assets/video-home.jpg" data-poster-m="assets/video-home-m.webp" autoplay loop muted playsinline webkit-playsinline preload="auto"
-                 aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+          <video data-src="assets/video-home.mp4" data-poster="assets/video-home.jpg" autoplay loop muted playsinline preload="auto"
+                 aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
         </figure>
         <!-- Testo bianco sopra la foto: ogni <br> è un "a capo" -->
         <p class="presentazione">Sofia Zoli (2001, Faenza) è poeta performativa,<br>
@@ -175,13 +169,13 @@
       </div>
       <!-- VIDEO biografia-1: file  assets/video-biografia-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:991; --y:925; --w:386; --h:422">
-        <video data-src="assets/video-biografia-1.mp4" data-src-m="assets/video-biografia-1-m.mp4" data-poster="assets/video-biografia-1.jpg" data-poster-m="assets/video-biografia-1-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli al microfono durante una serata in un locale, poi il pubblico che applaude"></video>
+        <video data-src="assets/video-biografia-1.mp4" data-poster="assets/video-biografia-1.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli al microfono durante una serata in un locale, poi il pubblico che applaude"></video>
       </figure>
       <!-- VIDEO biografia-2: file  assets/video-biografia-2.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:991; --y:1361; --w:386; --h:422">
-        <video data-src="assets/video-biografia-2.mp4" data-src-m="assets/video-biografia-2-m.mp4" data-poster="assets/video-biografia-2.jpg" data-poster-m="assets/video-biografia-2-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli canta o recita al microfono sul palco, accompagnata da una band"></video>
+        <video data-src="assets/video-biografia-2.mp4" data-poster="assets/video-biografia-2.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli canta o recita al microfono sul palco, accompagnata da una band"></video>
       </figure>
 
       <!-- CURRICULUM: il file è  assets/curriculum.pdf  (per aggiornarlo sostituiscilo, con lo stesso nome) -->
@@ -241,18 +235,18 @@
       </div>
       <!-- VIDEO spettacolo-1: file  assets/video-spettacolo-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:1001; --y:1962; --w:381; --h:488">
-        <video data-src="assets/video-spettacolo-1.mp4" data-src-m="assets/video-spettacolo-1-m.mp4" data-poster="assets/video-spettacolo-1.jpg" data-poster-m="assets/video-spettacolo-1-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli seduta in scena mentre recita al microfono"></video>
+        <video data-src="assets/video-spettacolo-1.mp4" data-poster="assets/video-spettacolo-1.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli seduta in scena mentre recita al microfono"></video>
       </figure>
       <!-- VIDEO ALL'APERTO: file  assets/video-eventi.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:1001; --y:2467; --w:381; --h:462">
-        <video data-src="assets/video-eventi.mp4" data-src-m="assets/video-eventi-m.mp4" data-poster="assets/video-eventi.jpg" data-poster-m="assets/video-eventi-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli legge al microfono all'aperto"></video>
+        <video data-src="assets/video-eventi.mp4" data-poster="assets/video-eventi.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli legge al microfono all'aperto"></video>
       </figure>
       <!-- VIDEO TEDx: file  assets/video-tedx.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:1001; --y:2947; --w:381; --h:503">
-        <video data-src="assets/video-tedx.mp4" data-src-m="assets/video-tedx-m.mp4" data-poster="assets/video-tedx.jpg" data-poster-m="assets/video-tedx-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli sul palco di TEDx Faenza"></video>
+        <video data-src="assets/video-tedx.mp4" data-poster="assets/video-tedx.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli sul palco di TEDx Faenza"></video>
       </figure>
     </section>
 
@@ -285,13 +279,13 @@
       </div>
       <!-- VIDEO progetto-1: file  assets/video-progetto-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:998; --y:3700; --w:381; --h:423">
-        <video data-src="assets/video-progetto-1.mp4" data-src-m="assets/video-progetto-1-m.mp4" data-poster="assets/video-progetto-1.jpg" data-poster-m="assets/video-progetto-1-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Una serata di poesia in strada sotto i portici, con il pubblico seduto in cerchio"></video>
+        <video data-src="assets/video-progetto-1.mp4" data-poster="assets/video-progetto-1.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Una serata di poesia in strada sotto i portici, con il pubblico seduto in cerchio"></video>
       </figure>
       <!-- VIDEO progetto-2: file  assets/video-progetto-2.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:998; --y:4136; --w:381; --h:423">
-        <video data-src="assets/video-progetto-2.mp4" data-src-m="assets/video-progetto-2-m.mp4" data-poster="assets/video-progetto-2.jpg" data-poster-m="assets/video-progetto-2-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Il pubblico di una serata di poesia in un locale"></video>
+        <video data-src="assets/video-progetto-2.mp4" data-poster="assets/video-progetto-2.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Il pubblico di una serata di poesia in un locale"></video>
       </figure>
     </section>
 
@@ -329,8 +323,8 @@
       </button>
       <!-- VIDEO RASSEGNA: file  assets/video-rassegna.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:998; --y:5097; --w:382; --h:505">
-        <video data-src="assets/video-rassegna.mp4" data-src-m="assets/video-rassegna-m.mp4" data-poster="assets/video-rassegna.jpg" data-poster-m="assets/video-rassegna-m.webp" class="pigro" loop muted playsinline webkit-playsinline
-               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Pubblico seduto ai tavolini durante un evento del GreenLoop Festival"></video>
+        <video data-src="assets/video-rassegna.mp4" data-poster="assets/video-rassegna.jpg" class="pigro" loop muted playsinline
+               preload="none" disablepictureinpicture role="img" aria-label="Pubblico seduto ai tavolini durante un evento del GreenLoop Festival"></video>
       </figure>
     </section>
 
@@ -354,7 +348,7 @@
   <!-- ===================== CONTATTI: fascia finale, larga quanto lo schermo ===================== -->
   <!-- CONTATTI: per cambiarli modifica sia l'indirizzo in href="..." sia la scritta visibile.
            L'indirizzo Instagram compare anche nell'icona del menu, in cima al file. -->
-  <footer class="piede" id="contatti" data-schermata="contatti" aria-labelledby="titolo-contatti">
+  <footer class="piede" id="contatti" data-schermata="rassegna" aria-labelledby="titolo-contatti">
     <div class="interno">
       <h2 id="titolo-contatti">CONTATTI</h2>
       <ul>
@@ -376,8 +370,22 @@
     </div>
   </dialog>
 
-  <a class="torna-su" href="#home" aria-label="Torna in cima alla pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-
-  <script src="js/script.js" defer></script>
+  <script>
+  /* TELEFONO O COMPUTER?  Si carica un solo file di programma:
+     • telefono (schermo largo meno di 768px, o telefono in orizzontale): js/mobile.js  (usa css/mobile.css)
+     • computer: js/script.js
+     Se la finestra cambia categoria (per esempio si ruota un tablet) la pagina si ricarica da sola. */
+  (function () {
+    var domanda = matchMedia('(max-width: 767px), (max-width: 1000px) and (max-height: 500px)');
+    var telefono = domanda.matches;
+    document.documentElement.classList.add(telefono ? 'mobile' : 'desktop');
+    var s = document.createElement('script');
+    s.src = telefono ? 'js/mobile.js' : 'js/script.js';
+    s.async = false;
+    document.body.appendChild(s);
+    var cambia = function () { if (domanda.matches !== telefono) location.reload(); };
+    if (domanda.addEventListener) domanda.addEventListener('change', cambia); else domanda.addListener(cambia);
+  })();
+  </script>
 </body>
 </html>

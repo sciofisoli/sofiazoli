@@ -1,0 +1,191 @@
+/* =========================================================
+   SOFIA ZOLI – VERSIONE TELEFONO (schermo largo meno di 768px, o telefono in orizzontale)
+   Questo file si carica SOLO sul telefono ed è l'unico posto dove cambiare l'aspetto del telefono.
+   Il computer usa css/style.css. Le pagine del telefono le costruisce js/mobile.js:
+   i testi sono gli stessi di index.html.
+
+   Indice:  1. Livelli (z-index)   2. Base e colori   3. Copertine (titolo, velo, sottomenu)
+            4. Home                5. Contenuto bianco 6. Rassegna stampa
+            7. Contatti            8. Tasto HOME e comandi   9. Galleria (galleria.html)
+   Misure: 5vw ≈ 19px a 390px di larghezza. Il testo corrente non scende sotto i 15px.
+   ========================================================= */
+
+/* ---------- 1. Livelli (z-index): la scala è questa, niente altri numeri sparsi ----------
+   0 sfondi (video, foto)  →  1 velo scuro  →  2 testi e contenuti  →  3 copertine: titoli, sottomenu, pulsanti
+   →  10 tasto HOME  →  finestre (<dialog>: stanno sopra a tutto da sole) */
+:root {
+  --z-sfondo: 0;
+  --z-velo: 1;
+  --z-testo: 2;
+  --z-comandi: 3;
+  --z-home: 10;
+  --m-rosa: #C77B6D;
+  --m-grigio: #282727;
+  /* margine laterale: circa 5% della larghezza, più le aree sicure dell'iPhone */
+  --m-lat: max(5vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+
+/* ---------- 2. Base ---------- */
+/* il computer non si vede: tutto il suo contenuto resta nascosto */
+html.mobile body > *:not(#m):not(dialog):not(script):not(noscript):not(style) { display: none !important; }
+html.mobile { scroll-behavior: auto; }
+html.mobile body { background: #000; color: #000; font-family: var(--font); font-size: 15px; line-height: 1.5; overflow-x: hidden; }
+#m [hidden] { display: none !important; }
+:where(#m) a { color: inherit; }
+:where(#m) ul { list-style: none; margin: 0; padding: 0; }
+#m :focus-visible { outline: 3px solid var(--m-rosa); outline-offset: 2px; }
+#m .m-copertina :focus-visible { outline-color: #fff; }
+
+.m-salta { position: fixed; left: 12px; top: -80px; z-index: var(--z-home); padding: 12px 18px; background: #000; color: #fff; font-size: 16px; text-decoration: none; }
+.m-salta:focus { top: 12px; }
+
+.m-pagina { background: #fff; }
+.m-entra { animation: m-dissolvi .22s ease-out; }
+@keyframes m-dissolvi { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .m-entra { animation: none; } }
+
+/* ---------- 3. Copertine ---------- */
+/* Copertina = altezza dello schermo. Sfondo e velo sono "sotto" (livello 0 e 1), tutto il resto sta in colonna, uno dopo l'altro. */
+.m-copertina {
+  position: relative; isolation: isolate; display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100svh; overflow: hidden; background: #1a1a1a; color: #fff;
+}
+.m-sfondo { position: absolute; inset: 0; z-index: var(--z-sfondo); }
+.m-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #1a1a1a; }
+/* velo scuro sfumato: il testo bianco resta leggibile anche sulle parti chiare del video */
+.m-velo {
+  position: absolute; inset: 0; z-index: var(--z-velo); pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,.66) 0%, rgba(0,0,0,.5) 22%, rgba(0,0,0,.52) 55%, rgba(0,0,0,.7) 100%);
+}
+.m-copertina > :not(.m-sfondo):not(.m-velo) { position: relative; z-index: var(--z-comandi); }
+
+/* Titolo: maiuscolo, grassetto, con la linea bianca che lo segue verso destra */
+.m-titolo {
+  display: flex; align-items: flex-start; gap: 3.2vw;
+  margin: max(9svh, calc(56px + env(safe-area-inset-top, 0px))) 0 0; padding: 0 3vw 0 var(--m-lat);
+  font-size: clamp(21px, 5.8vw, 27px); font-weight: 700; line-height: .98; letter-spacing: -.03em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.35);
+}
+.m-righe { display: flex; flex-direction: column; }
+.m-linea { flex: 1; height: 1px; margin-top: .52em; background: #fff; }
+.m-titolo:focus { outline: none; }
+
+/* Sottomenu: voci bianche, linea verticale a sinistra, tocco almeno 44px */
+.m-sottomenu { margin: clamp(32px, 44svh, 520px) 0 0 var(--m-lat); }
+.m-sottomenu ul, .m-menu ul { border-left: 1px solid #fff; }
+.m-sottomenu a, .m-menu ul a {
+  display: flex; align-items: center; min-height: 44px; padding: 3px 12px 3px 3.2vw;
+  font-size: 15px; line-height: 1.2; text-transform: uppercase; text-decoration: none; color: #fff;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+.m-sottomenu a:active, .m-menu a:active { opacity: .6; }
+
+/* Comando "avvia/ferma il video" (pagina spettacoli) */
+.m-play { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 10px 0 0 var(--m-lat); padding: 0; border: 0; background: none; color: #fff; }
+.m-play svg { width: 28px; height: 28px; }
+.m-play .i-pausa { display: none; }
+.m-play.m-in-corso .i-play { display: none; }
+.m-play.m-in-corso .i-pausa { display: inline; }
+
+/* ---------- 4. Home ---------- */
+/* Colonna unica: nome → menu → icona → testo. Se lo schermo è basso la spaziatura si riduce con gradualità, e se non basta la home scorre. */
+.m-copertina-home .m-velo {
+  /* due veli sovrapposti: uno da sinistra (dove stanno titolo e menu sul volto chiaro) e uno dall'alto in basso */
+  background:
+    linear-gradient(to right, rgba(0,0,0,.7) 0%, rgba(0,0,0,.58) 50%, rgba(0,0,0,.12) 92%),
+    linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.8) 100%);
+}
+.m-nome {
+  margin: clamp(32px, 8svh, 80px) 0 0 var(--m-lat); font-size: 10.5vw; font-weight: 400; line-height: .9; letter-spacing: -.02em; color: #fff;
+  display: flex; flex-direction: column; text-shadow: 0 1px 10px rgba(0,0,0,.35);
+}
+.m-nome:focus { outline: none; }
+.m-menu { align-self: flex-start; margin: clamp(14px, 6svh, 72px) 0 0 var(--m-lat); border-left: 1px solid #fff; }
+.m-menu ul { border-left: 0; }
+.m-menu ul a { min-height: max(44px, 5.2svh); font-size: 16px; }
+.m-instagram { display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 3.2vw; color: #fff; text-decoration: none; }
+.m-instagram svg { width: 24px; height: 24px; fill: currentColor; }
+.m-presentazione {
+  width: max(50%, 215px); max-width: calc(100% - 2 * var(--m-lat)); margin: auto 0 0 var(--m-lat);
+  padding: clamp(18px, 4svh, 40px) 0 max(5svh, calc(24px + env(safe-area-inset-bottom, 0px)));
+  font-size: 15px; line-height: 1.5; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5);
+}
+
+/* ---------- 5. Contenuto bianco (sotto la copertina) ---------- */
+.m-contenuto {
+  padding: 28px var(--m-lat) max(48px, calc(32px + env(safe-area-inset-bottom, 0px)));
+  background: #fff; color: #000; font-size: 15px; line-height: 1.5;
+}
+.m-contenuto p { margin: 0 0 1em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.m-contenuto em { font-style: italic; }
+.m-sub { margin: 0 0 .5em; color: var(--m-rosa); font-size: 14px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: 0; hyphens: manual; }
+.m-sub a { display: inline-block; padding: 13px 0; margin: -13px 0; color: inherit; text-decoration: none; }   /* area di tocco di almeno 44px senza spostare il testo */
+.m-parte { margin: 0 0 2em; scroll-margin-top: 16px; }
+.m-bio { scroll-margin-top: 16px; }
+.m-corsivo, .m-recensione { font-style: italic; color: var(--m-grigio); }
+.m-recensione { margin: 0 0 1em; padding: 0; }
+.m-contenuto .m-firma { text-align: right; font-size: 14px; color: var(--m-grigio); }
+.m-poesia { text-align: center !important; font-style: italic; color: var(--m-grigio); hyphens: none !important; margin-top: 1.6em !important; }
+.m-poesia .pausa { display: inline-block; width: 3em; }
+.m-contenuto .m-fonte { text-align: center; }
+/* pulsante curriculum: rosa, bordo nero, testo bianco, icona a destra */
+.m-pulsante {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 58%; min-width: 232px; min-height: 44px; margin: 1.6em 0 0 auto; padding: 8px 12px;
+  background: var(--m-rosa); border: 1px solid #000; color: #fff; text-decoration: none; font-size: 14px; line-height: 1.2; text-transform: uppercase;
+}
+.m-pulsante svg { flex: none; position: static; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 6. Rassegna stampa ---------- */
+.m-pagina[data-pagina="rassegna"] .m-contenuto { padding-inline: 0; }
+.m-elenco li + li { margin-top: 18px; }
+.m-elenco .m-altro { display: none; }
+.m-elenco.m-tutti .m-altro { display: block; }
+.m-articolo { display: block; min-height: 44px; color: #000; text-decoration: none; }
+.m-barra { display: flex; align-items: center; flex-wrap: wrap; column-gap: .3em; min-height: 30px; padding: 4px var(--m-lat); background: var(--m-rosa); color: #000; font-size: 13px; line-height: 1.2; text-transform: uppercase; }
+.m-barra strong { font-weight: 400; }
+.m-anteprima { display: block; padding: 8px var(--m-lat) 2px; font-size: 15px; line-height: 1.4; }
+.m-freccette { display: flex; align-items: center; justify-content: center; width: 64px; min-height: 48px; margin: 18px auto 0; padding: 0; border: 0; background: none; color: #000; }
+.m-freccette svg { width: 36px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.m-freccette[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* ---------- 7. Contatti ---------- */
+.m-contatti { margin: clamp(32px, 34svh, 420px) 0 0 var(--m-lat); border-left: 1px solid #fff; }
+.m-contatti a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 3px 12px 3px 3.2vw; font-size: 15px; text-transform: uppercase; text-decoration: none; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); overflow-wrap: anywhere; }
+.m-contatti svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.m-credito { margin: auto 0 0; padding: 24px var(--m-lat) max(20px, env(safe-area-inset-bottom, 0px)); font-size: 12px; line-height: 1.4; letter-spacing: .02em; text-align: center; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+
+/* ---------- 8. Tasto HOME ---------- */
+/* Fisso in alto a destra sulle pagine interne. Bianco con "difference": diventa nero sul bianco e resta bianco sul scuro. */
+.m-home {
+  position: fixed; z-index: var(--z-home); top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px);
+  display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px;
+  color: #fff; font-size: 13px; letter-spacing: .04em; text-decoration: none; mix-blend-mode: difference;
+}
+body[data-pagina="home"] .m-home { display: none; }
+
+/* ---------- 9. Galleria (galleria.html) ---------- */
+/* Stesso stile delle pagine: titolo con linea, foto a tutta larghezza, tasto HOME fisso in alto a destra. */
+body.pagina-galleria { background: #fff; font-size: 15px; }
+.pagina-galleria .barra-galleria {
+  position: fixed; z-index: var(--z-home); inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) auto auto;
+  width: auto; height: auto; background: none; border: 0; mix-blend-mode: difference;
+}
+.pagina-galleria .barra-galleria nav, .pagina-galleria .barra-galleria a { height: auto; }
+.pagina-galleria .barra-galleria a {
+  display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px;
+  background: none; border: 0; color: #fff; font-size: 13px; letter-spacing: .04em; text-decoration: none;
+}
+.pagina-galleria .rullo { width: auto; margin: 0; padding: max(9svh, calc(56px + env(safe-area-inset-top, 0px))) var(--m-lat) 40px; }
+.pagina-galleria .rullo::before { display: none; }
+.pagina-galleria .rullo-titolo { width: auto; gap: 3.2vw; margin: 0 -3vw 28px 0; align-items: flex-start; }
+.pagina-galleria .rullo-titolo h1 { font-size: clamp(21px, 5.8vw, 27px); font-weight: 700; line-height: .98; letter-spacing: -.03em; }
+.pagina-galleria .rullo-titolo span { margin-top: .52em; margin-top: calc(clamp(21px, 5.8vw, 27px) * .5); }
+.pagina-galleria .scatto + .scatto { margin-top: 28px; }
+.pagina-galleria .apri { min-height: 44px; }
+.pagina-galleria .scatto figcaption { flex-direction: column; gap: 2px; margin-top: 8px; font-size: 13px; line-height: 1.35; }
+.pagina-galleria .piede-galleria { margin-top: 32px; padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
+.pagina-galleria .piede-galleria .interno { width: auto; margin: 0 var(--m-lat); }
+.pagina-galleria .piede-galleria a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Contatti: dietro il titolo il video ha la scritta grande "Faenza"; veletta più scura in alto per leggere bene */
+.m-pagina[data-pagina="contatti"] .m-velo { background: linear-gradient(to bottom, rgba(0,0,0,.78) 0%, rgba(0,0,0,.62) 22%, rgba(0,0,0,.32) 45%, rgba(0,0,0,.65) 100%); }

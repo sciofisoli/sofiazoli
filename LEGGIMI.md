@@ -123,35 +123,40 @@ Per pubblicare si caricano solo: `index.html`, `galleria.html`, `404.html`, `css
 
 ## Versione telefono (larghezza sotto i 768 px)
 
-Sul telefono il sito funziona diversamente dal desktop: una **home con il menu** e una **schermata separata per ogni voce** (`#home`, `#biografia`, `#spettacoli`, `#progetti`, `#rassegna`, `#contatti`). Rassegna stampa e Contatti sono due schermate distinte. "Galleria" apre direttamente `galleria.html`. In alto a sinistra c'è il piccolo tasto **HOME**.
-Il desktop (da 768 px in su) non cambia. Il codice del telefono è nelle sezioni "Mobile (wireframe telefono)" di `css/style.css`, `js/script.js` e `js/galleria.js`.
+Sul telefono il sito è una **versione separata**, costruita da `js/mobile.js` e disegnata da `css/mobile.css`. Il desktop (da 768 px in su) usa `js/script.js` e `css/style.css` e **non è cambiato**. Il telefono parte dalla **home con il menu**; ogni voce apre una pagina (`#home`, `#biografia`, `#spettacoli`, `#progetti`, `#rassegna`, `#contatti`) con una copertina a tutto schermo (video verticale + titolo + sottomenu) e il testo bianco sotto. "Galleria" apre direttamente `galleria.html`. Nelle pagine interne c'è il piccolo tasto **HOME** fisso in alto a destra.
 
-- **Aggiungere un articolo in Rassegna stampa:** in `index.html`, dentro `#elenco-rassegna`, copiare un `<li>` esistente e cambiare testata, data (se presente), titolo e link. Vale sia per il telefono sia per il desktop.
-- **Cambiare una foto o un video:** sostituire il file in `assets/` mantenendo lo stesso nome (e lo stesso formato).
-- **Provare il telefono dal computer:** restringere la finestra del browser sotto i 768 px, oppure aprire `index.html#spettacoli` (e simili) per andare diretti a una schermata.
+**I testi non sono copiati:** il telefono legge i testi dalla pagina desktop (`index.html`). Se cambi un testo in `index.html`, cambia anche sul telefono.
+
+- **Aggiungere un articolo in Rassegna stampa:** in `index.html`, dentro `#elenco-rassegna`, copiare un `<li>` esistente e cambiare testata, data, titolo e link. Vale per telefono e desktop (sul telefono i primi 7 si vedono subito, gli altri con la freccia).
+- **Provare il telefono dal computer:** restringere la finestra sotto i 768 px, oppure aprire `index.html#spettacoli` (e simili).
+- **Cambiare una foto o un video del desktop:** sostituire il file in `assets/` mantenendo lo stesso nome.
 
 ## Video e immagini del telefono (veloci)
 
-Sul telefono si usano file **più leggeri**, con il suffisso `-m` (mobile). Il desktop continua a usare i file normali, che non vanno toccati.
+Sul telefono si usano file leggeri, con il suffisso `-m2`. I file normali (desktop) non vanno toccati.
 
-| Cosa | File desktop | File telefono |
+| Pagina | Video telefono | Immagine di attesa (uguale al primo fotogramma) |
 |---|---|---|
-| Video | `assets/video-NOME.mp4` | `assets/video-NOME-m.mp4` (circa 200-800 KB) |
-| Immagine di attesa del video | `assets/video-NOME.jpg` | `assets/video-NOME-m.webp` |
-| Foto galleria | `assets/galleria-N.jpg` | `assets/galleria-N-m.webp` (800 px) |
+| Home | `assets/video-home-m2.mp4` | `assets/video-home-m2.webp` |
+| Biografia | `assets/video-biografia-1-m2.mp4` | `assets/video-biografia-1-m2.webp` |
+| Spettacoli | `assets/video-eventi-m2.mp4` | `assets/video-eventi-m2.webp` |
+| Progetti e format | `assets/video-progetto-1-m2.mp4` | `assets/video-progetto-1-m2.webp` |
+| Rassegna stampa | `assets/video-rassegna-m2.mp4` | `assets/video-rassegna-m2.webp` |
+| Contatti | `assets/video-tedx-m2.mp4` | `assets/video-tedx-m2.webp` |
+| Foto galleria | `assets/galleria-N-m.webp` (800 px) | |
 
-I nomi dei file sono scritti nel tag `<video>` di `index.html` (`data-src`, `data-src-m`, `data-poster`, `data-poster-m`). Tutta la logica di avvio sta in **una sola funzione**, `controlloVideo`, in `js/script.js` (sezione 6, ben commentata).
+Quale video usa ogni pagina si cambia nell'elenco `COPERTINE` all'inizio di `js/mobile.js`. Tutta la logica di avvio dei video sta in **una sola funzione**, `video`, in `js/mobile.js` (sezione 5, commentata).
 
-**Come sostituire un video del telefono** (serve `ffmpeg`; qui `NUOVO.mp4` è il video di partenza, `NOME` il nome sul sito, per esempio `biografia-1`). Il ritaglio verticale `crop=...` va adattato al video: l'esempio ritaglia la striscia centrale larga come 168:384 dell'altezza.
+**Come sostituire un video del telefono** (serve `ffmpeg`; `NUOVO.mp4` è il video di partenza, `NOME` il nome sul sito, per esempio `biografia-1`). Il ritaglio `crop=...` va adattato: l'esempio ritaglia una striscia verticale 9:16 centrata. Dura 10-15 secondi, senza audio.
 ```
-ffmpeg -i NUOVO.mp4 -an -vf "crop=ih*168/384:ih,scale=336:768,fps=24" -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 28 -maxrate 700k -bufsize 1400k -g 48 -movflags +faststart assets/video-NOME-m.mp4
-ffmpeg -i assets/video-NOME-m.mp4 -frames:v 1 -c:v libwebp -quality 85 assets/video-NOME-m.webp
+ffmpeg -ss 0 -t 12 -i NUOVO.mp4 -an -vf "crop=ih*9/16:ih,scale=540:960,fps=25" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 28 -maxrate 700k -bufsize 1400k -g 50 -movflags +faststart assets/video-NOME-m2.mp4
+ffmpeg -i assets/video-NOME-m2.mp4 -frames:v 1 -c:v libwebp -quality 80 assets/video-NOME-m2.webp
 ```
-Se sostituisci il file con lo **stesso nome**, i telefoni che hanno già visitato il sito possono tenere per un po' la copia vecchia: per forzare l'aggiornamento cambia il nome (es. `-m2`) e aggiorna `data-src-m` in `index.html`.
+Se sostituisci un file con lo **stesso nome**, i telefoni che hanno già visitato il sito possono tenere per un po' la copia vecchia: per forzare l'aggiornamento usa un nome nuovo (es. `-m3`) e cambia `-m2` in `js/mobile.js`.
 
 **Come cambiare una foto della galleria:** sostituisci `galleria-N.jpg` (desktop) e crea `galleria-N-m.webp` larga 800 px:
 ```
 ffmpeg -i assets/galleria-N.jpg -vf scale=800:-1 -c:v libwebp -quality 78 assets/galleria-N-m.webp
 ```
 
-**Regole di funzionamento del telefono:** i video non scaricano nulla finché la schermata non è aperta; al massimo 2 video girano insieme; con "Risparmio dati", rete 2G o "Riduci movimento" restano solo le immagini di attesa; se iPhone blocca l'avvio automatico (Risparmio energia) il primo tocco sullo schermo li sblocca.
+**Regole di funzionamento del telefono:** ogni pagina scarica il suo video solo quando viene aperta; gira un solo video alla volta; con "Risparmio dati", rete 2G o "Riduci movimento" restano solo le immagini di attesa; se iPhone blocca l'avvio automatico (Risparmio energia) il primo tocco sullo schermo lo sblocca; nella pagina Spettacoli l'icona play/stop ferma e fa ripartire il video.
