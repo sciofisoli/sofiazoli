@@ -123,7 +123,11 @@ Per pubblicare si caricano solo: `index.html`, `galleria.html`, `404.html`, `css
 
 ## Versione telefono (larghezza sotto i 768 px)
 
-Sul telefono il sito è una **versione separata**, costruita da `js/mobile.js` e disegnata da `css/mobile.css`. Il desktop (da 768 px in su) usa `js/script.js` e `css/style.css` e **non è cambiato**. Il telefono parte dalla **home con il menu**; ogni voce apre una pagina (`#home`, `#biografia`, `#spettacoli`, `#progetti`, `#rassegna`, `#contatti`) con una copertina a tutto schermo (video verticale + titolo + sottomenu) e il testo bianco sotto. "Galleria" apre direttamente `galleria.html`. Nelle pagine interne c'è il piccolo tasto **HOME** fisso in alto a destra.
+Sul telefono il sito è una **versione separata**, costruita da `js/mobile.js` e disegnata da `css/mobile.css`. Il desktop (da 768 px in su) usa `js/script.js` e `css/style.css` e **non è cambiato**. Il telefono parte dalla **home con il menu**; ogni voce apre una pagina (`#home`, `#biografia`, `#spettacoli`, `#progetti`, `#rassegna`, `#contatti`) con una copertina a tutto schermo (video verticale + titolo + sottomenu) e il testo bianco sotto. "Galleria" apre direttamente `galleria.html`. Nelle pagine interne c'è l'icona **sandwich** (tre lineette) fissa in alto a sinistra, che apre il menu.
+
+**Menu a sandwich (solo telefono):** il codice è in `js/menu-mobile.js` (stile: sezione 8 di `css/mobile.css`) e vale per tutte le pagine interne e per `galleria.html`; nella home non c'è. Per **aggiungere o togliere una voce** si cambia l'elenco `VOCI` all'inizio di `js/menu-mobile.js` (nome visibile + nome della pagina); la home usa lo stesso elenco. Per una voce nuova che non è una pagina di `index.html` va aggiunta anche in `href()` dello stesso file. Allo scorrimento compare una barra rosa fissa (56 px) dietro l'icona.
+
+**Testi del telefono:** sono allineati a sinistra (non giustificati) e senza sillabazione automatica (`.m-contenuto p` in `css/mobile.css`).
 
 **I testi non sono copiati:** il telefono legge i testi dalla pagina desktop (`index.html`). Se cambi un testo in `index.html`, cambia anche sul telefono.
 

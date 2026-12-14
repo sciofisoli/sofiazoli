@@ -42,9 +42,8 @@
     progetti:   [['BAR CROAZIA', 'p1'], ['IN BIANCO', 'p2'], ['RAW POETRY', 'p3'], ['TARALLUCCI&VINO', 'p4'], ['PROGETTO DI DIVULGAZIONE CULTURALE', 'p5']]
   };
 
-  const MENU = [['HOME', '#home'], ['BIOGRAFIA', '#biografia'], ['SPETTACOLI', '#spettacoli'],
-                ['PROGETTI E FORMAT', '#progetti'], ['RASSEGNA STAMPA', '#rassegna'],
-                ['GALLERIA', 'galleria.html'], ['CONTATTI', '#contatti']];
+  /* Le voci del menu della home sono le stesse del menu a sandwich (js/menu-mobile.js) */
+  const MENU = window.MenuMobile.VOCI.map(([et, n]) => [et, n === 'galleria' ? 'galleria.html' : '#' + n]);
 
   const menoMovimento = matchMedia('(prefers-reduced-motion: reduce)');
   const connessione = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -204,12 +203,11 @@
     </section>`;
   }
 
-  /* Il tasto HOME (fisso, solo sulle pagine interne) e il resto */
+  /* La pagina intera (il menu a sandwich lo aggiunge js/menu-mobile.js) */
   function costruisci() {
     const radice = document.createElement('div');
     radice.id = 'm';
     radice.innerHTML = `<a class="m-salta" href="#m-contenuto">Salta al contenuto</a>
-      <a class="m-home" href="#home" aria-label="Torna alla home">HOME</a>
       <main id="m-contenuto" tabindex="-1">${paginaHome()}${paginaBiografia()}${paginaSpettacoli()}${paginaProgetti()}${paginaRassegna()}${paginaContatti()}</main>`;
     document.body.appendChild(radice);
     return radice;
@@ -351,7 +349,7 @@
   function collega() {
     const radice = q('#m');
 
-    // Voci di menu e tasto HOME: il tocco sblocca il video della pagina di destinazione
+    // Voci di menu della home: il tocco sblocca il video della pagina di destinazione
     radice.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
       if (!a || a.hasAttribute('data-vai')) return;
@@ -396,6 +394,8 @@
   function avvio() {
     costruisci();
     collega();
+    window.MenuMobile.allaVoce = nome => video.sblocca(nome);   // il tocco sul menu avvia il video della pagina nello stesso tocco
+    window.MenuMobile.init();
     video.inizia();
     mostra(paginaDaIndirizzo(), true);
     // il video della home parte dopo che la pagina è stata disegnata: due fotogrammi dopo

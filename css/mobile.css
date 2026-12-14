@@ -6,19 +6,25 @@
 
    Indice:  1. Livelli (z-index)   2. Base e colori   3. Copertine (titolo, velo, sottomenu)
             4. Home                5. Contenuto bianco 6. Rassegna stampa
-            7. Contatti            8. Tasto HOME e comandi   9. Galleria (galleria.html)
+            7. Contatti            8. Menu a sandwich e barra   9. Galleria (galleria.html)
    Misure: 5vw ≈ 19px a 390px di larghezza. Il testo corrente non scende sotto i 15px.
    ========================================================= */
 
 /* ---------- 1. Livelli (z-index): la scala è questa, niente altri numeri sparsi ----------
    0 sfondi (video, foto)  →  1 velo scuro  →  2 testi e contenuti  →  3 copertine: titoli, sottomenu, pulsanti
-   →  10 tasto HOME  →  finestre (<dialog>: stanno sopra a tutto da sole) */
+   →  30 velo scuro del menu  →  31 pannello del menu  →  32 barra con l'icona (sta SOPRA il pannello,
+   che parte proprio sotto la barra)  →  finestre (<dialog>, per esempio la conferma del curriculum: stanno sopra a tutto da sole) */
 :root {
   --z-sfondo: 0;
   --z-velo: 1;
   --z-testo: 2;
   --z-comandi: 3;
-  --z-home: 10;
+  --z-velo-menu: 30;
+  --z-pannello: 31;
+  --z-barra: 32;
+  /* altezza della barra rosa: 56px (14% dell'altezza se il telefono è in orizzontale), più l'area sicura in alto dell'iPhone */
+  --m-barra-h: min(56px, 14svh);
+  --m-barra: calc(var(--m-barra-h) + env(safe-area-inset-top, 0px));
   --m-rosa: #C77B6D;
   --m-grigio: #282727;
   /* margine laterale: circa 5% della larghezza, più le aree sicure dell'iPhone */
@@ -27,7 +33,7 @@
 
 /* ---------- 2. Base ---------- */
 /* il computer non si vede: tutto il suo contenuto resta nascosto */
-html.mobile body > *:not(#m):not(dialog):not(script):not(noscript):not(style) { display: none !important; }
+html.mobile body > *:not(#m):not(#m-nav):not(.m-sentinella):not(dialog):not(script):not(noscript):not(style) { display: none !important; }
 html.mobile { scroll-behavior: auto; }
 html.mobile body { background: #000; color: #000; font-family: var(--font); font-size: 15px; line-height: 1.5; overflow-x: hidden; }
 #m [hidden] { display: none !important; }
@@ -62,7 +68,7 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
 /* Titolo: maiuscolo, grassetto, con la linea bianca che lo segue verso destra */
 .m-titolo {
   display: flex; align-items: flex-start; gap: 3.2vw;
-  margin: max(9svh, calc(56px + env(safe-area-inset-top, 0px))) 0 0; padding: 0 3vw 0 var(--m-lat);
+  margin: max(9svh, calc(68px + env(safe-area-inset-top, 0px))) 0 0; padding: 0 3vw 0 var(--m-lat);   /* sotto l'icona del menu, con un po' d'aria */
   font-size: clamp(21px, 5.8vw, 27px); font-weight: 700; line-height: .98; letter-spacing: -.03em; text-transform: uppercase; color: #fff;
   text-shadow: 0 1px 8px rgba(0,0,0,.35);
 }
@@ -116,7 +122,10 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
   padding: 28px var(--m-lat) max(48px, calc(32px + env(safe-area-inset-bottom, 0px)));
   background: #fff; color: #000; font-size: 15px; line-height: 1.5;
 }
-.m-contenuto p { margin: 0 0 1em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+/* Testi allineati a SINISTRA (bordo destro "a bandiera"), senza sillabazione automatica.
+   text-wrap: pretty evita l'ultima riga con una sola parola; se il browser non lo conosce, il testo resta comunque a sinistra.
+   overflow-wrap resta solo perché email e link lunghi non escano dallo schermo. */
+.m-contenuto p { margin: 0 0 1em; text-align: left; hyphens: none; -webkit-hyphens: none; overflow-wrap: break-word; text-wrap: pretty; }
 .m-contenuto em { font-style: italic; }
 .m-sub { margin: 0 0 .5em; color: var(--m-rosa); font-size: 14px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: 0; hyphens: manual; }
 .m-sub a { display: inline-block; padding: 13px 0; margin: -13px 0; color: inherit; text-decoration: none; }   /* area di tocco di almeno 44px senza spostare il testo */
@@ -154,28 +163,74 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
 .m-contatti svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
 .m-credito { margin: auto 0 0; padding: 24px var(--m-lat) max(20px, env(safe-area-inset-bottom, 0px)); font-size: 12px; line-height: 1.4; letter-spacing: .02em; text-align: center; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 
-/* ---------- 8. Tasto HOME ---------- */
-/* Fisso in alto a destra sulle pagine interne. Bianco con "difference": diventa nero sul bianco e resta bianco sul scuro. */
-.m-home {
-  position: fixed; z-index: var(--z-home); top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px);
-  display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px;
-  color: #fff; font-size: 13px; letter-spacing: .04em; text-decoration: none; mix-blend-mode: difference;
+/* ---------- 8. Menu a sandwich e barra rosa (js/menu-mobile.js) ---------- */
+/* Nella home non c'è: il menu è già tutto in vista. */
+body[data-pagina="home"] .m-nav { display: none; }
+.m-sentinella { position: absolute; top: 0; left: 0; width: 1px; height: 20px; pointer-events: none; opacity: 0; }
+
+/* La barra è FISSA (non sposta mai la pagina) e il suo colore rosa è su un livello a parte che si dissolve in 0,2 s */
+.m-barra-nav {
+  position: fixed; z-index: var(--z-barra); top: 0; left: 0; right: 0;
+  height: var(--m-barra); padding-top: env(safe-area-inset-top, 0px);
+  display: flex; align-items: center; pointer-events: none;
 }
-body[data-pagina="home"] .m-home { display: none; }
+.m-barra-nav::before { content: ""; position: absolute; inset: 0; background: var(--m-rosa); opacity: 0; transition: opacity .2s; }
+.m-scorri .m-barra-nav { pointer-events: auto; }                 /* la barra rosa copre quello che le scorre sotto */
+.m-scorri .m-barra-nav::before, .m-aperto .m-barra-nav::before { opacity: 1; }
+.m-aperto .m-barra-nav { pointer-events: auto; }
+
+/* Icona: 44x44px di tocco; le lineette partono dal margine sinistro del titolo. Bianca sul video, nera sul rosa */
+.m-sandwich {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  margin-left: max(0px, calc(var(--m-lat) - 10px)); border: 0; background: none; color: #fff; pointer-events: auto; cursor: pointer;
+  transition: color .2s; -webkit-tap-highlight-color: transparent;
+}
+.m-scorri .m-sandwich, .m-aperto .m-sandwich { color: #000; }
+.m-sandwich svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; filter: drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
+.m-scorri .m-sandwich svg, .m-aperto .m-sandwich svg { filter: none; }
+.m-x { display: none; }
+.m-aperto .m-tre { display: none; }
+.m-aperto .m-x { display: inline; }
+.m-sandwich:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+/* Velo scuro dietro il pannello */
+.m-velo-menu { position: fixed; z-index: var(--z-velo-menu); inset: 0; background: rgba(0,0,0,.45); opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.m-aperto .m-velo-menu { opacity: 1; visibility: visible; transition: opacity .2s; }
+
+/* Pannello: da sinistra, 86% dello schermo (max 360px), parte sotto la barra; se serve scorre (zoom del testo) */
+.m-pannello {
+  position: fixed; z-index: var(--z-pannello); top: var(--m-barra); bottom: 0; left: 0;
+  width: min(86vw, 360px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px 0 max(24px, env(safe-area-inset-bottom, 0px)); background: var(--m-rosa); color: #000;
+  transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility 0s .2s;
+}
+.m-aperto .m-pannello { transform: none; visibility: visible; transition: transform .2s; }
+.m-pannello ul { margin: 0 0 0 var(--m-lat); padding: 0; list-style: none; border-left: 1px solid #000; }
+.m-pannello li a {
+  display: flex; align-items: center; min-height: 44px; padding: 3px 12px 3px 3.2vw; margin-block: 3px;
+  font-size: 18px; line-height: 1.2; font-weight: 400; text-transform: uppercase; text-decoration: none; color: #000;
+}
+.m-pannello li a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.m-pannello li a:focus-visible, .m-pannello-ig:focus-visible { outline: 2px solid #000; outline-offset: -2px; }
+.m-pannello-ig { display: flex; align-items: center; min-height: 44px; margin: 10px 0 0 var(--m-lat); padding: 0 12px 0 3.2vw; color: #000; text-decoration: none; }
+.m-pannello-ig svg { width: 28px; height: 28px; fill: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .m-barra-nav::before, .m-sandwich, .m-velo-menu, .m-pannello { transition: none !important; }
+}
+
+/* Quando si va a una parte della pagina, il suo titolo non finisce mai sotto la barra: altezza barra + circa 12px */
+.m-contenuto [id], .m-pagina [id^="m-"] { scroll-margin-top: calc(var(--m-barra) + 12px); }
+html.mobile { scroll-padding-top: calc(var(--m-barra) + 12px); }
 
 /* ---------- 9. Galleria (galleria.html) ---------- */
-/* Stesso stile delle pagine: titolo con linea, foto a tutta larghezza, tasto HOME fisso in alto a destra. */
+/* Stesso stile delle pagine: titolo con linea, foto a tutta larghezza; il menu è il sandwich in alto a sinistra. */
 body.pagina-galleria { background: #fff; font-size: 15px; }
-.pagina-galleria .barra-galleria {
-  position: fixed; z-index: var(--z-home); inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) auto auto;
-  width: auto; height: auto; background: none; border: 0; mix-blend-mode: difference;
-}
-.pagina-galleria .barra-galleria nav, .pagina-galleria .barra-galleria a { height: auto; }
-.pagina-galleria .barra-galleria a {
-  display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px;
-  background: none; border: 0; color: #fff; font-size: 13px; letter-spacing: .04em; text-decoration: none;
-}
-.pagina-galleria .rullo { width: auto; margin: 0; padding: max(9svh, calc(56px + env(safe-area-inset-top, 0px))) var(--m-lat) 40px; }
+/* il vecchio link "indietro" in alto non serve: lo sostituisce il menu a sandwich */
+.pagina-galleria .barra-galleria { display: none; }
+/* in galleria non c'è video: lo sfondo è bianco, quindi l'icona è nera anche in cima */
+.pagina-galleria .m-sandwich { color: #000; }
+.pagina-galleria .m-sandwich svg { filter: none; }
+.pagina-galleria .rullo { width: auto; margin: 0; padding: max(9svh, calc(68px + env(safe-area-inset-top, 0px))) var(--m-lat) 40px; }
 .pagina-galleria .rullo::before { display: none; }
 .pagina-galleria .rullo-titolo { width: auto; gap: 3.2vw; margin: 0 -3vw 28px 0; align-items: flex-start; }
 .pagina-galleria .rullo-titolo h1 { font-size: clamp(21px, 5.8vw, 27px); font-weight: 700; line-height: .98; letter-spacing: -.03em; }
@@ -189,3 +244,12 @@ body.pagina-galleria { background: #fff; font-size: 15px; }
 
 /* Contatti: dietro il titolo il video ha la scritta grande "Faenza"; veletta più scura in alto per leggere bene */
 .m-pagina[data-pagina="contatti"] .m-velo { background: linear-gradient(to bottom, rgba(0,0,0,.78) 0%, rgba(0,0,0,.62) 22%, rgba(0,0,0,.32) 45%, rgba(0,0,0,.65) 100%); }
+
+/* iPhone: se Safari trasforma da solo un testo in link (indirizzo, data...), lo facciamo apparire come testo normale */
+a[x-apple-data-detectors], #m a[x-apple-data-detectors] { color: inherit !important; font: inherit !important; text-decoration: none !important; pointer-events: none; }
+#m h1, #m h2, #m h3, #m p { -webkit-touch-callout: none; }
+#m .m-nome, #m .m-presentazione { text-decoration: none; }
+
+/* Testi allineati a sinistra: ritorni a capo più armoniosi (miglioramento graduale: se il browser non lo supporta non cambia nulla di grave) */
+.m-presentazione, .m-anteprima { text-wrap: pretty; }
+.m-sub, .m-firma, .m-poesia, .m-fonte, .m-titolo, .m-credito, .pagina-galleria .scatto figcaption { text-wrap: balance; }

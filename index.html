@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Impedisce a iPhone di trasformare da solo testi in link (indirizzi, telefoni, date, email) -->
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
   <title>Sofia Zoli – poeta performativa a Bologna</title>
   <meta name="description" content="Sofia Zoli, poeta performativa a Bologna, ideatrice di Raw Poetry e fondatrice di Bar Croazia. Spettacoli, stampa, contatti.">
   <meta name="author" content="Sofia Zoli">
@@ -12,6 +14,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- Telefono: l'immagine di attesa della home è la prima cosa che si vede, quindi si scarica subito e con priorità alta -->
   <link rel="preload" as="image" href="assets/video-home-m2.webp" media="(max-width: 767px), (max-width: 1000px) and (max-height: 500px)" fetchpriority="high">
+  <link rel="preload" as="script" href="js/menu-mobile.js" media="(max-width: 767px), (max-width: 1000px) and (max-height: 500px)">
   <link rel="preload" as="script" href="js/mobile.js" media="(max-width: 767px), (max-width: 1000px) and (max-height: 500px)">
   <!-- Senza JavaScript i video non partono: resta almeno l'immagine di attesa -->
   <noscript><style>
@@ -372,17 +375,20 @@
 
   <script>
   /* TELEFONO O COMPUTER?  Si carica un solo file di programma:
-     • telefono (schermo largo meno di 768px, o telefono in orizzontale): js/mobile.js  (usa css/mobile.css)
+     • telefono (schermo largo meno di 768px, o telefono in orizzontale): js/menu-mobile.js + js/mobile.js  (usano css/mobile.css)
      • computer: js/script.js
      Se la finestra cambia categoria (per esempio si ruota un tablet) la pagina si ricarica da sola. */
   (function () {
     var domanda = matchMedia('(max-width: 767px), (max-width: 1000px) and (max-height: 500px)');
     var telefono = domanda.matches;
     document.documentElement.classList.add(telefono ? 'mobile' : 'desktop');
-    var s = document.createElement('script');
-    s.src = telefono ? 'js/mobile.js' : 'js/script.js';
-    s.async = false;
-    document.body.appendChild(s);
+    // sul telefono: prima il menu a sandwich (js/menu-mobile.js), poi la pagina (js/mobile.js)
+    (telefono ? ['js/menu-mobile.js', 'js/mobile.js'] : ['js/script.js']).forEach(function (file) {
+      var s = document.createElement('script');
+      s.src = file;
+      s.async = false;
+      document.body.appendChild(s);
+    });
     var cambia = function () { if (domanda.matches !== telefono) location.reload(); };
     if (domanda.addEventListener) domanda.addEventListener('change', cambia); else domanda.addListener(cambia);
   })();
