@@ -87,7 +87,7 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
 /* Sottomenu: voci bianche, linea verticale a sinistra, tocco almeno 44px */
 .m-sottomenu { margin: clamp(32px, 44svh, 520px) 0 0 var(--m-lat); }
 .m-sottomenu { border-left: 1px solid #fff; }   /* la linea bianca è sul blocco intero: arriva fino all'icona, anche se una voce va a capo */
-.m-menu ul { border-left: 1px solid #fff; }
+/* (la linea bianca della home sta solo su .m-menu: niente bordo anche sulla lista, altrimenti si sovrappone e risulta più spessa) */
 .m-sottomenu a, .m-menu ul a {
   display: flex; align-items: center; min-height: 44px; padding: 3px 12px 3px 3.2vw;
   font-size: 15px; line-height: 1.2; text-transform: uppercase; text-decoration: none; color: #fff;
@@ -117,7 +117,7 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
   display: flex; flex-direction: column; text-shadow: 0 1px 10px rgba(0,0,0,.35);
 }
 .m-nome:focus { outline: none; }
-.m-menu { align-self: flex-start; margin: clamp(10px, 3.5svh, 48px) 0 0 var(--m-lat); border-left: 1px solid #fff; }
+.m-menu { align-self: flex-start; margin: clamp(10px, 3.5svh, 48px) 0 0 var(--m-lat); border-left: 2px solid #fff; /* spessore uniforme su tutta l altezza (voci + Instagram) */ }
 /* Voci del menu della home: lo spazio che si VEDE tra una voce e l'altra è ridotto (passo 2rem), ma ogni voce resta alta 44px
    da toccare: il padding "invisibile" di una voce si sovrappone a quello della vicina (margine negativo). */
 .m-menu ul { padding-block: .4rem; }
