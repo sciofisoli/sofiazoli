@@ -455,8 +455,10 @@ const controlloVideo = (() => {
   function preparaCopertina() {
     const cop = tutti.find(v => v.hasAttribute('autoplay'));
     if (!cop) return;
-    if (telefono()) { cop.removeAttribute('autoplay'); cop.preload = 'none'; }
-    else if (consentiti()) { carica(cop); }
+    // la copertina tiene l'attributo "autoplay" anche sul telefono: è il modo con cui Safari la fa partire da sola
+    // appena il file arriva. Con "Meno movimento" o risparmio dati invece resta ferma sull'immagine.
+    if (!consentiti()) { cop.removeAttribute('autoplay'); return; }
+    if (!telefono()) carica(cop);
   }
 
   /* Il primo tocco dell'utente sblocca i video che il browser aveva rifiutato */
@@ -474,12 +476,14 @@ const controlloVideo = (() => {
   });
   menoMovimento.addEventListener('change', () => { if (menoMovimento.matches) tutti.forEach(scarica); else esamina(); });
 
-  /* La copertina del telefono parte dopo che la pagina è stata disegnata (evento load + un attimo di calma) */
+  /* La copertina del telefono parte appena la pagina è stata disegnata */
+  // (non si aspetta l'evento "load", che arriva tardi: bastano due fotogrammi dopo che la pagina è pronta,
+  //  così testo e immagine d'attesa sono già visibili e il video parte quasi subito)
   function paginaDisegnata() {
     const fatto = () => { paginaPronta = true; esamina(); };
-    if ('requestIdleCallback' in window) requestIdleCallback(fatto, { timeout: 1200 }); else setTimeout(fatto, 200);
+    requestAnimationFrame(() => requestAnimationFrame(fatto));
   }
-  if (paginaPronta) paginaDisegnata(); else window.addEventListener('load', paginaDisegnata, { once: true });
+  paginaDisegnata();
 
   /* Si passa da telefono a desktop (rotazione, finestra ridimensionata): si ricomincia da capo con i file giusti */
   schermate.addEventListener('change', () => {
