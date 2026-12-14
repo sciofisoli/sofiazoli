@@ -9,6 +9,21 @@
   <meta name="theme-color" content="#C77B6D">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Telefono: l'immagine di attesa della home è la prima cosa che si vede, quindi si scarica subito e con priorità alta -->
+  <link rel="preload" as="image" href="assets/video-home-m.webp" media="(max-width: 767px)" fetchpriority="high">
+  <!-- Senza JavaScript i video non partono: resta almeno l'immagine di attesa -->
+  <noscript><style>
+    video { background: center / cover no-repeat; }
+    video[data-poster$="video-home.jpg"] { background-image: url(assets/video-home.jpg); }
+    video[data-poster$="video-biografia-1.jpg"] { background-image: url(assets/video-biografia-1.jpg); }
+    video[data-poster$="video-biografia-2.jpg"] { background-image: url(assets/video-biografia-2.jpg); }
+    video[data-poster$="video-spettacolo-1.jpg"] { background-image: url(assets/video-spettacolo-1.jpg); }
+    video[data-poster$="video-eventi.jpg"] { background-image: url(assets/video-eventi.jpg); }
+    video[data-poster$="video-tedx.jpg"] { background-image: url(assets/video-tedx.jpg); }
+    video[data-poster$="video-progetto-1.jpg"] { background-image: url(assets/video-progetto-1.jpg); }
+    video[data-poster$="video-progetto-2.jpg"] { background-image: url(assets/video-progetto-2.jpg); }
+    video[data-poster$="video-rassegna.jpg"] { background-image: url(assets/video-rassegna.jpg); }
+  </style></noscript>
 
   <!-- Anteprima di condivisione (WhatsApp, social) -->
   <meta property="og:type" content="website">
@@ -118,14 +133,16 @@
       </h1>
       <!-- RITRATTO: per cambiarlo sostituisci il file  assets/ritratto.webp  (540 × 912) -->
       <figure class="el foto ritratto" style="--x:170; --y:229; --w:180; --h:304">
-        <img src="assets/ritratto.webp" width="540" height="912" alt="Ritratto di Sofia Zoli">
+        <!-- sul telefono (< 768px) il ritratto è nascosto: un'immagine vuota di 1 pixel evita di scaricarlo -->
+        <picture><source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <img src="assets/ritratto.webp" width="540" height="912" alt="Ritratto di Sofia Zoli"></picture>
       </figure>
 
       <div class="el copertina" style="--x:365; --y:77; --w:983; --h:469">
         <!-- VIDEO DI COPERTINA: file  assets/video-home.mp4  (gira in loop, senza audio) -->
         <figure class="foto">
-          <video src="assets/video-home.mp4" poster="assets/video-home.jpg" autoplay loop muted playsinline preload="auto"
-                 aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+          <video data-src="assets/video-home.mp4" data-src-m="assets/video-home-m.mp4" data-poster="assets/video-home.jpg" data-poster-m="assets/video-home-m.webp" autoplay loop muted playsinline webkit-playsinline preload="auto"
+                 aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
         </figure>
         <!-- Testo bianco sopra la foto: ogni <br> è un "a capo" -->
         <p class="presentazione">Sofia Zoli (2001, Faenza) è poeta performativa,<br>
@@ -159,13 +176,13 @@
       </div>
       <!-- VIDEO biografia-1: file  assets/video-biografia-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:991; --y:925; --w:386; --h:422">
-        <video class="pigro" src="assets/video-biografia-1.mp4" poster="assets/video-biografia-1.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli al microfono durante una serata in un locale, poi il pubblico che applaude"></video>
+        <video data-src="assets/video-biografia-1.mp4" data-src-m="assets/video-biografia-1-m.mp4" data-poster="assets/video-biografia-1.jpg" data-poster-m="assets/video-biografia-1-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli al microfono durante una serata in un locale, poi il pubblico che applaude"></video>
       </figure>
       <!-- VIDEO biografia-2: file  assets/video-biografia-2.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:991; --y:1361; --w:386; --h:422">
-        <video class="pigro" src="assets/video-biografia-2.mp4" poster="assets/video-biografia-2.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli canta o recita al microfono sul palco, accompagnata da una band"></video>
+        <video data-src="assets/video-biografia-2.mp4" data-src-m="assets/video-biografia-2-m.mp4" data-poster="assets/video-biografia-2.jpg" data-poster-m="assets/video-biografia-2-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli canta o recita al microfono sul palco, accompagnata da una band"></video>
       </figure>
 
       <!-- CURRICULUM: il file è  assets/curriculum.pdf  (per aggiornarlo sostituiscilo, con lo stesso nome) -->
@@ -179,7 +196,7 @@
 
     <!-- Colonna rossa A, con i versi scritti a mano da Sofia -->
     <aside class="el colonna" data-schermata="biografia" style="--x:1023; --y:609; --w:323; --h:1260">
-      <img class="versi" src="assets/versi-1.png" width="562" height="431" style="--x:20; --y:51; --w:270"
+      <img class="versi" src="assets/versi-1.png" width="562" height="431" loading="lazy" decoding="async" style="--x:20; --y:51; --w:270"
            alt="Mi chiedi di essere quercia – di crescere alta ma sapresti del tempo che ha voluto la terra a passare l’inverno a salvare i germogli">
     </aside>
 
@@ -225,24 +242,24 @@
       </div>
       <!-- VIDEO spettacolo-1: file  assets/video-spettacolo-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:1001; --y:1962; --w:381; --h:488">
-        <video class="pigro" src="assets/video-spettacolo-1.mp4" poster="assets/video-spettacolo-1.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli seduta in scena mentre recita al microfono"></video>
+        <video data-src="assets/video-spettacolo-1.mp4" data-src-m="assets/video-spettacolo-1-m.mp4" data-poster="assets/video-spettacolo-1.jpg" data-poster-m="assets/video-spettacolo-1-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli seduta in scena mentre recita al microfono"></video>
       </figure>
       <!-- VIDEO ALL'APERTO: file  assets/video-eventi.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:1001; --y:2467; --w:381; --h:462">
-        <video class="pigro" src="assets/video-eventi.mp4" poster="assets/video-eventi.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli legge al microfono all'aperto"></video>
+        <video data-src="assets/video-eventi.mp4" data-src-m="assets/video-eventi-m.mp4" data-poster="assets/video-eventi.jpg" data-poster-m="assets/video-eventi-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli legge al microfono all'aperto"></video>
       </figure>
       <!-- VIDEO TEDx: file  assets/video-tedx.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:1001; --y:2947; --w:381; --h:503">
-        <video class="pigro" src="assets/video-tedx.mp4" poster="assets/video-tedx.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Sofia Zoli sul palco di TEDx Faenza"></video>
+        <video data-src="assets/video-tedx.mp4" data-src-m="assets/video-tedx-m.mp4" data-poster="assets/video-tedx.jpg" data-poster-m="assets/video-tedx-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Sofia Zoli sul palco di TEDx Faenza"></video>
       </figure>
     </section>
 
     <!-- Colonna rossa B, con i versi scritti a mano da Sofia -->
     <aside class="el colonna" data-schermata="progetti" style="--x:1031; --y:3577; --w:322; --h:1388">
-      <img class="versi" src="assets/versi-2.png" width="565" height="277" style="--x:27; --y:1226; --w:257"
+      <img class="versi" src="assets/versi-2.png" width="565" height="277" loading="lazy" decoding="async" style="--x:27; --y:1226; --w:257"
            alt="Tu, questa campagna la guarderesti da fuori non coglieresti neppure un fiore.">
     </aside>
 
@@ -269,13 +286,13 @@
       </div>
       <!-- VIDEO progetto-1: file  assets/video-progetto-1.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:998; --y:3700; --w:381; --h:423">
-        <video class="pigro" src="assets/video-progetto-1.mp4" poster="assets/video-progetto-1.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Una serata di poesia in strada sotto i portici, con il pubblico seduto in cerchio"></video>
+        <video data-src="assets/video-progetto-1.mp4" data-src-m="assets/video-progetto-1-m.mp4" data-poster="assets/video-progetto-1.jpg" data-poster-m="assets/video-progetto-1-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Una serata di poesia in strada sotto i portici, con il pubblico seduto in cerchio"></video>
       </figure>
       <!-- VIDEO progetto-2: file  assets/video-progetto-2.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:998; --y:4136; --w:381; --h:423">
-        <video class="pigro" src="assets/video-progetto-2.mp4" poster="assets/video-progetto-2.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Il pubblico di una serata di poesia in un locale"></video>
+        <video data-src="assets/video-progetto-2.mp4" data-src-m="assets/video-progetto-2-m.mp4" data-poster="assets/video-progetto-2.jpg" data-poster-m="assets/video-progetto-2-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Il pubblico di una serata di poesia in un locale"></video>
       </figure>
     </section>
 
@@ -313,8 +330,8 @@
       </button>
       <!-- VIDEO RASSEGNA: file  assets/video-rassegna.mp4  (in loop, senza audio; si carica solo quando ci si arriva) -->
       <figure class="el foto" style="--x:998; --y:5097; --w:382; --h:505">
-        <video class="pigro" src="assets/video-rassegna.mp4" poster="assets/video-rassegna.jpg" loop muted playsinline
-               preload="none" disablepictureinpicture role="img" aria-label="Pubblico seduto ai tavolini durante un evento del GreenLoop Festival"></video>
+        <video data-src="assets/video-rassegna.mp4" data-src-m="assets/video-rassegna-m.mp4" data-poster="assets/video-rassegna.jpg" data-poster-m="assets/video-rassegna-m.webp" class="pigro" loop muted playsinline webkit-playsinline
+               preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Pubblico seduto ai tavolini durante un evento del GreenLoop Festival"></video>
       </figure>
     </section>
 
@@ -362,6 +379,6 @@
 
   <a class="torna-su" href="#home" aria-label="Torna in cima alla pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

@@ -129,3 +129,29 @@ Il desktop (da 768 px in su) non cambia. Il codice del telefono è nelle sezioni
 - **Aggiungere un articolo in Rassegna stampa:** in `index.html`, dentro `#elenco-rassegna`, copiare un `<li>` esistente e cambiare testata, data (se presente), titolo e link. Vale sia per il telefono sia per il desktop.
 - **Cambiare una foto o un video:** sostituire il file in `assets/` mantenendo lo stesso nome (e lo stesso formato).
 - **Provare il telefono dal computer:** restringere la finestra del browser sotto i 768 px, oppure aprire `index.html#spettacoli` (e simili) per andare diretti a una schermata.
+
+## Video e immagini del telefono (veloci)
+
+Sul telefono si usano file **più leggeri**, con il suffisso `-m` (mobile). Il desktop continua a usare i file normali, che non vanno toccati.
+
+| Cosa | File desktop | File telefono |
+|---|---|---|
+| Video | `assets/video-NOME.mp4` | `assets/video-NOME-m.mp4` (circa 200-800 KB) |
+| Immagine di attesa del video | `assets/video-NOME.jpg` | `assets/video-NOME-m.webp` |
+| Foto galleria | `assets/galleria-N.jpg` | `assets/galleria-N-m.webp` (800 px) |
+
+I nomi dei file sono scritti nel tag `<video>` di `index.html` (`data-src`, `data-src-m`, `data-poster`, `data-poster-m`). Tutta la logica di avvio sta in **una sola funzione**, `controlloVideo`, in `js/script.js` (sezione 6, ben commentata).
+
+**Come sostituire un video del telefono** (serve `ffmpeg`; qui `NUOVO.mp4` è il video di partenza, `NOME` il nome sul sito, per esempio `biografia-1`). Il ritaglio verticale `crop=...` va adattato al video: l'esempio ritaglia la striscia centrale larga come 168:384 dell'altezza.
+```
+ffmpeg -i NUOVO.mp4 -an -vf "crop=ih*168/384:ih,scale=336:768,fps=24" -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 28 -maxrate 700k -bufsize 1400k -g 48 -movflags +faststart assets/video-NOME-m.mp4
+ffmpeg -i assets/video-NOME-m.mp4 -frames:v 1 -c:v libwebp -quality 85 assets/video-NOME-m.webp
+```
+Se sostituisci il file con lo **stesso nome**, i telefoni che hanno già visitato il sito possono tenere per un po' la copia vecchia: per forzare l'aggiornamento cambia il nome (es. `-m2`) e aggiorna `data-src-m` in `index.html`.
+
+**Come cambiare una foto della galleria:** sostituisci `galleria-N.jpg` (desktop) e crea `galleria-N-m.webp` larga 800 px:
+```
+ffmpeg -i assets/galleria-N.jpg -vf scale=800:-1 -c:v libwebp -quality 78 assets/galleria-N-m.webp
+```
+
+**Regole di funzionamento del telefono:** i video non scaricano nulla finché la schermata non è aperta; al massimo 2 video girano insieme; con "Risparmio dati", rete 2G o "Riduci movimento" restano solo le immagini di attesa; se iPhone blocca l'avvio automatico (Risparmio energia) il primo tocco sullo schermo li sblocca.

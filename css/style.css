@@ -91,6 +91,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .barra-nav.anima .nav-rosso, .barra-nav.anima a, .barra-nav.anima .instagram { transition: none; }
 }
 
+/* il ritratto è dentro <picture> (serve solo a non scaricarlo sul telefono): il contenitore non deve cambiare il disegno */
+picture { display: contents; }
+
 /* ---------- 4. La pagina ---------- */
 .tela {
   position: relative; overflow: hidden;
@@ -377,6 +380,7 @@ dialog.piccola { width: min(420px, 92vw); }
   /* proporzione fissa 9:10 (come i riquadri biografia), mai più alta dello schermo */
   .foto.el:not(.ritratto) { width: 100%; aspect-ratio: 9 / 10; max-height: 85vh; max-height: 85dvh; margin-top: 20px; }
   .foto span { font-size: 14px; }
+  @media (max-width: 359px) { .testo, .testo h3, .testo h3 a { font-size: 14px; } }
 
   .colonna.el { margin: 40px calc(var(--lat) * -1) 0; padding: 28px max(12px, calc(var(--lat) - 8px)); border-width: 1px 0; }
   .versi { position: static; width: 100%; max-width: 480px; margin: 0 auto; }
@@ -596,12 +600,13 @@ dialog.grande .succ { right: 8px; top: 50%; transform: translateY(-50%); }
   .foto video, .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .foto span { font-size: 14px; }
 
-  /* testo corrente: 14px minimo, interlinea ~1,45, giustificato con sillabazione */
-  .testo { grid-column: 2; grid-row: 2; position: static; font-size: 14px; line-height: 1.45; letter-spacing: 0;
-    text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; color: var(--nero); }
+  /* testo corrente: 15px (14px solo sugli schermi più stretti di 360px, dove la colonna è troppo stretta), interlinea 1,5,
+     allineato a sinistra con sillabazione (giustificato nella colonna stretta lasciava buchi tra le parole) */
+  .testo { grid-column: 2; grid-row: 2; position: static; font-size: 15px; line-height: 1.5; letter-spacing: 0;
+    text-align: left; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; color: var(--nero); }
   .testo p + p { margin-top: .5em; }
   .testo .stacco { margin-top: 1.3em; }
-  .testo h3, .testo h3 a { font-size: 14px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em;
+  .testo h3, .testo h3 a { font-size: 15px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em;
     text-transform: uppercase; color: var(--rosso); text-decoration: none; text-align: left; }
   .testo h3 { margin: 1.6em 0 .5em; }
   .testo h3:first-child { margin-top: 0; }
@@ -623,28 +628,46 @@ dialog.grande .succ { right: 8px; top: 50%; transform: translateY(-50%); }
   .mb-chiusa .fonte { margin: 1.4em 0 0; font-size: 12.5px; line-height: 1.45; text-align: center; }
   .pausa { width: 2em; }
 
-  /* -- Home: foto/video a tutto schermo, menu verticale, presentazione in basso -- */
-  .apertura { position: relative; display: block; height: max(100dvh, 560px); overflow: hidden; background: #3a3a3a; }
-  .apertura .copertina { position: absolute; inset: 0; width: auto; height: auto; border: 0; z-index: 0; }
-  .copertina .foto { position: absolute; inset: 0; border: 0; }
-  .copertina .foto::after { background: rgba(0, 0, 0, .3); }
+  /* -- Home (telefono) --------------------------------------------------
+     Tutto in UNA colonna che scorre in modo naturale: nome, menu, testo di
+     presentazione. Niente "position:absolute" per menu e testo: se lo schermo è
+     basso, la colonna diventa più alta dello schermo e si scorre, ma nulla si
+     sovrappone. Per ottenerlo il <body> diventa la colonna e i contenitori
+     <main>, .apertura e .copertina "spariscono" (display: contents), così nome,
+     menu e testo sono tutti figli diretti della stessa colonna.
+     Il video/foto di sfondo copre tutta l'altezza della colonna.
+     Ordine dall'alto: nome (1) → menu (2) → testo (3). */
+  body[data-schermata="home"] { position: relative; display: flex; flex-direction: column; isolation: isolate;
+    min-height: 100vh; min-height: 100svh; background: #3a3a3a; }
+  body[data-schermata="home"] main.tela, body[data-schermata="home"] .apertura,
+  body[data-schermata="home"] .copertina { display: contents; }
+  .copertina .foto { position: absolute; inset: 0; z-index: 0; border: 0; margin: 0; }
+  .copertina .foto::after { background: rgba(0, 0, 0, .18); }
   .copertina video { object-position: 78% 50%; }
-  .nome { position: absolute; z-index: 3; top: max(7dvh, 40px); left: max(6vw, env(safe-area-inset-left, 0px)); background: none; padding: 0; }
+  /* velo scuro nella metà bassa: dal trasparente al 60% di nero, così il testo bianco si legge sempre (contrasto ≥ 4,5:1) */
+  body[data-schermata="home"]::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 38%, rgba(0,0,0,.62) 100%); }
+  .nome { order: 1; position: relative; z-index: 3; background: none; padding: 0;
+    margin: clamp(24px, 5svh, 48px) 0 clamp(10px, 2.2svh, 22px) max(6vw, env(safe-area-inset-left, 0px)); }
   .nome .posa { display: block; font-size: 13.5vw; font-weight: 400; line-height: .88; letter-spacing: -.03em;
     color: var(--bianco); white-space: nowrap; }
-  .presentazione { position: absolute; z-index: 3; left: max(6vw, env(safe-area-inset-left, 0px)); bottom: max(5dvh, env(safe-area-inset-bottom, 0px), 24px);
-    top: auto; width: 50vw; padding: 0; white-space: normal; text-align: left; font-size: 14px; line-height: 1.45; color: var(--bianco); }
-  .presentazione br { display: none; }
-  /* menu della home: sette voci bianche, linea verticale bianca sottile, icona Instagram */
-  body[data-schermata="home"] .barra-nav { position: absolute; inset: 0 0 auto 0; width: auto; height: max(100dvh, 560px); }
-  body[data-schermata="home"] .nav-tela { position: absolute; inset: 0; display: flex; flex-direction: column;
-    padding: max(27dvh, 190px) 0 0 max(5vw, env(safe-area-inset-left, 0px)); }
+  /* il menu è nella colonna, tra il nome e il testo */
+  body[data-schermata="home"] .barra-nav { order: 2; position: relative; inset: auto; z-index: 3; width: auto; height: auto; pointer-events: none; }
+  body[data-schermata="home"] .nav-tela { position: static; display: block; padding: 0 0 0 max(5vw, env(safe-area-inset-left, 0px)); }
+  /* la linea bianca accompagna le voci e finisce con l'icona Instagram (mai sul testo) */
   body[data-schermata="home"] .barra-nav nav ul { border-left: 1px solid var(--bianco); }
-  body[data-schermata="home"] .barra-nav .posa { color: var(--bianco); font-size: max(16px, 4.3vw); padding: 0 0 0 3.2vw; min-width: 44px; }
+  body[data-schermata="home"] .barra-nav .posa { color: var(--bianco); font-size: max(16px, 4.3vw); padding: 0 0 0 3.2vw;
+    min-width: 44px; min-height: clamp(44px, 5.3svh, 52px); }   /* almeno 44px al tocco; più spazio se lo schermo è alto */
   body[data-schermata="home"] .barra-nav .instagram { position: static; display: flex; align-items: center; pointer-events: auto;
     width: auto; height: 44px; padding: 0 0 0 3.2vw; border-left: 1px solid var(--bianco); color: var(--bianco); left: auto; top: auto; }
   body[data-schermata="home"] .barra-nav .instagram svg { width: 24px; height: 24px; }
   body[data-schermata="home"] .barra-nav .instagram:active { opacity: .55; }
+  /* testo di presentazione: sotto il menu; "margin-top:auto" lo spinge in fondo se c'è spazio */
+  .presentazione { order: 3; position: relative; left: auto; top: auto; right: auto; bottom: auto; z-index: 3; margin: auto max(6vw, env(safe-area-inset-left, 0px)) 0;
+    padding: clamp(16px, 3svh, 32px) 0 max(3.5svh, env(safe-area-inset-bottom, 0px), 24px);
+    width: auto; max-width: 42ch; white-space: normal; text-align: left; hyphens: manual;
+    font-size: 15.5px; line-height: 1.5; color: var(--bianco); text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  .presentazione br { display: none; }
 
   /* -- Curriculum: rettangolo rosa, appoggiato in basso a destra sulla colonna delle foto -- */
   #curriculum.pulsante { position: relative; left: auto; top: auto; z-index: 3; grid-column: 1 / -1; grid-row: 2; justify-self: end; align-self: end;
