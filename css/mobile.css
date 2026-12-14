@@ -59,6 +59,12 @@ html.mobile body { background: #000; color: #000; font-family: var(--font); font
   min-height: 100vh; min-height: 100svh; overflow: hidden; background: #1a1a1a; color: #fff;
 }
 .m-sfondo { position: absolute; inset: 0; z-index: var(--z-sfondo); }
+/* I video sono solo sfondo: nessun comando per l'utente. Niente tocco sul video (non può metterlo in pausa) e niente
+   pulsante play/controlli che Safari su iPhone potrebbe mostrare sopra al video. */
+.m-video { pointer-events: none; -webkit-touch-callout: none; user-select: none; }
+.m-video::-webkit-media-controls, .m-video::-webkit-media-controls-panel, .m-video::-webkit-media-controls-play-button,
+.m-video::-webkit-media-controls-start-playback-button, .m-video::-webkit-media-controls-overlay-play-button,
+.m-video::-webkit-media-controls-enclosure { display: none !important; opacity: 0 !important; -webkit-appearance: none; }
 .m-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #1a1a1a; }
 /* velo scuro sfumato: il testo bianco resta leggibile anche sulle parti chiare del video */
 .m-velo {

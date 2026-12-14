@@ -251,7 +251,7 @@
        si aspetta un tocco dell'utente.
      • Il tocco su una voce di menu avvia il video della pagina di destinazione NELLO STESSO tocco
        (funziona anche in "Risparmio energia").
-     • Tutti i video partono da soli. Solo con "Riduci movimento" attivo nel telefono resta l'immagine di attesa.
+     • Tutti i video partono sempre da soli.
      • Pagina in secondo piano (visibilitychange): tutto in pausa; al ritorno riparte solo ciò che si vede.
      • Al massimo un video in riproduzione alla volta (durante il cambio pagina, il vecchio è già fermo). */
   const video = (() => {
@@ -273,10 +273,9 @@
       // primo tocco dell'utente: riprova i video rifiutati, poi l'ascoltatore si toglie da solo
       ['touchend', 'pointerup', 'click', 'keydown'].forEach(t => window.addEventListener(t, dopoGesto, { passive: true, once: true }));
       document.addEventListener('visibilitychange', () => { if (document.hidden) pausaTutti(); else esamina(); });
-      menoMovimento.addEventListener('change', () => { if (menoMovimento.matches) PAGINE.forEach(scarica); else esamina(); });
     }
-    /* Tutti i video partono da soli (i file sono leggeri). L'unica eccezione è chi ha attivato "Riduci movimento" nel telefono. */
-    const consentiti = () => !menoMovimento.matches;
+    /* Tutti i video partono SEMPRE da soli, senza scelta per l'utente (nemmeno con "Riduci movimento" del telefono). */
+    const consentiti = () => true;
 
     function carica(n) {
       const s = stato[n], f = COPERTINE[n].file;
