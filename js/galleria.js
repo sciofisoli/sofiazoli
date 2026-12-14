@@ -33,3 +33,19 @@ finestra.addEventListener('touchend', e => {
   if (Math.abs(d) > 60) mostra(corrente + (d < 0 ? 1 : -1));
 }, { passive: true });
 finestra.addEventListener('close', () => { scatti[corrente].querySelector('.apri').focus(); });
+
+/* ---------- Mobile (wireframe telefono) ----------
+   Sul telefono (< 768px) il link per tornare indietro diventa "HOME" e porta alla home.
+   Sul desktop torna com'era ("← INDIETRO", sezione Galleria). */
+(function () {
+  const link = document.querySelector('.barra-galleria nav a');
+  if (!link) return;
+  const originale = link.innerHTML;
+  const telefono = window.matchMedia('(max-width: 767px)');
+  function aggiorna() {
+    if (telefono.matches) { link.textContent = 'HOME'; link.setAttribute('href', 'index.html#home'); }
+    else { link.innerHTML = originale; link.setAttribute('href', 'index.html#galleria'); }
+  }
+  aggiorna();
+  telefono.addEventListener('change', aggiorna);
+})();

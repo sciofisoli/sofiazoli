@@ -4,9 +4,12 @@
    2) menu: sezione attiva e menu su telefono
    3) ritorno dalla pagina galleria
    4) rassegna stampa (freccette) e video
+   5) Mobile (wireframe telefono): una schermata alla volta
    Per cambiare testi e foto NON serve toccare questo file.
    ========================================================= */
 
+/* Telefono con schermate separate (sotto i 768px): vedi la sezione 5 in fondo */
+const schermate = window.matchMedia('(max-width: 767px)');
 const piccolo = window.matchMedia('(max-width: 767px), (max-height: 500px) and (max-width: 1000px)')   // telefono (anche in orizzontale);
 const radice = document.documentElement;
 
@@ -181,6 +184,7 @@ let osservatore;
 const visibili = new Set();
 
 function evidenzia() {
+  if (schermate.matches) return;                   // su telefono la voce attiva la decide la sezione 5
   if (scelta) return segna(scelta.id);
   if (inFondo()) return segna('contatti');
   const attive = zone.filter(z => visibili.has(z));
@@ -191,6 +195,7 @@ function evidenzia() {
    Su telefono la zona è solo un "segnalibro" all'inizio della sezione, quindi
    si considera l'ultima superata. */
 function osserva() {
+  if (schermate.matches) return;
   if (osservatore) osservatore.disconnect();
   visibili.clear();
   const riga = Math.round(altezzaRidotta()) + 40;
@@ -226,6 +231,7 @@ document.addEventListener('keydown', e => {
 });
 
 voci.forEach(a => a.addEventListener('click', () => {
+  if (schermate.matches) return;                   // su telefono si cambia schermata (sezione 5)
   const zona = document.querySelector(a.hash);
   const margine = parseFloat(getComputedStyle(zona).scrollMarginTop);
   const arrivo = zona.getBoundingClientRect().top + window.scrollY - margine;
@@ -255,11 +261,12 @@ document.addEventListener('keydown', e => {
 });
 
 window.addEventListener('resize', () => { aggiorna(); osserva(); });
+schermate.addEventListener('change', () => osserva());
 
 /* ---------- 3. Ritorno dalla pagina galleria (index.html#galleria) ----------
    La posizione esatta di Galleria si conosce solo dopo le misure qui sopra:
    ci torno subito e di nuovo a pagina caricata, senza scorrimento animato. */
-if (location.hash === '#galleria' &&
+if (location.hash === '#galleria' && !schermate.matches &&
     performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
   let mosso = false;                  // se l'utente scorre, non lo riporto indietro
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t =>
@@ -316,3 +323,127 @@ const guardaVideo = new IntersectionObserver(elenco => elenco.forEach(({ target,
   else target.pause();
 }), { rootMargin: '200px' });
 document.querySelectorAll('video.pigro').forEach(v => { v.muted = true; guardaVideo.observe(v); });
+
+
+/* =========================================================
+   5. MOBILE (wireframe telefono) – sotto i 768px
+   Sul telefono il sito è fatto di "schermate": Home, Biografia,
+   Spettacoli, Progetti e Format, Rassegna stampa (con i Contatti
+   sotto). Se ne vede una sola, scelta con l'indirizzo:
+   index.html#biografia, #spettacoli, #progetti, #rassegna, #contatti.
+   La voce Galleria apre la pagina galleria.html.
+   Sopra i 767px questa sezione non fa nulla.
+   ========================================================= */
+const NOMI_SCHERMATE = ['home', 'biografia', 'spettacoli', 'progetti', 'rassegna'];
+const principale = document.querySelector('main');
+const piede = document.getElementById('contatti');
+const videoHome = document.querySelector('.apertura video');
+const voceGalleria = voci.find(a => a.getAttribute('data-originale') === '#galleria' || a.hash === '#galleria');
+let spostati = [];                       // elenco di ciò che sposto, per rimetterlo a posto sul desktop
+
+/* sposta un elemento ricordando dov'era (così sul desktop torna tutto com'è) */
+function sposta(nodo, nuovoPadre, prima) {
+  spostati.push({ nodo, padre: nodo.parentNode, dopo: nodo.nextSibling });
+  nuovoPadre.insertBefore(nodo, prima || null);
+}
+function creaBlocco(classe, prima, padre) {
+  const b = document.createElement('div');
+  b.className = classe;
+  spostati.push({ nodo: b, nuovo: true });
+  padre.insertBefore(b, prima);
+  return b;
+}
+
+/* Prepara la struttura del telefono: foto in colonna, poesia in fondo, TEDx nei Contatti */
+function preparaMobile() {
+  if (spostati.length) return;
+  document.querySelectorAll('main > section[data-schermata]:not(.apertura)').forEach(sez => {
+    const foto = [...sez.querySelectorAll(':scope > figure.foto')].filter(f => !f.querySelector('video[src*="video-tedx"]'));
+    if (foto.length) {
+      const colonna = creaBlocco('mb-foto', foto[0], sez);
+      foto.forEach(f => sposta(f, colonna));
+    }
+  });
+  const poesia = document.querySelector('.spettacoli .poesia');
+  const fonte = document.querySelector('.spettacoli .fonte');
+  if (poesia && fonte) {
+    const sez = poesia.closest('section');
+    const chiusa = creaBlocco('mb-chiusa', null, sez);
+    sposta(poesia, chiusa); sposta(fonte, chiusa);
+  }
+  const tedx = document.querySelector('video[src*="video-tedx"]')?.closest('figure');
+  if (tedx) sposta(tedx, piede, piede.firstChild);
+  // nella rassegna la virgola dopo la testata ("La Stampa, titolo") non serve più: la testata sta nella barra rosa
+  document.querySelectorAll('.rassegna .barra > span').forEach(span => {
+    const testo = span.lastChild;
+    if (testo && testo.nodeType === 3 && /^,\s*/.test(testo.nodeValue)) {
+      spostati.push({ testo, originale: testo.nodeValue });
+      testo.nodeValue = testo.nodeValue.replace(/^,\s*/, '');
+    }
+  });
+  if (voceGalleria) { voceGalleria.setAttribute('data-originale', '#galleria'); voceGalleria.setAttribute('href', 'galleria.html'); }
+}
+
+/* Rimette tutto come sul desktop */
+function disfaiMobile() {
+  while (spostati.length) {
+    const s = spostati.pop();
+    if (s.testo) s.testo.nodeValue = s.originale;
+    else if (s.nuovo) s.nodo.remove(); else s.padre.insertBefore(s.nodo, s.dopo);
+  }
+  if (voceGalleria) voceGalleria.setAttribute('href', '#galleria');
+  document.body.removeAttribute('data-schermata');
+  document.body.classList.remove('su-scuro');
+}
+
+/* Quale schermata chiede l'indirizzo? */
+function schermataDaIndirizzo() {
+  const nome = location.hash.slice(1);
+  if (nome === 'contatti') return { nome: 'rassegna', vaiA: 'contatti' };
+  if (NOMI_SCHERMATE.includes(nome)) return { nome };
+  return { nome: 'home' };
+}
+
+function mostraSchermata(conDissolvenza) {
+  if (!schermate.matches) return;
+  if (location.hash === '#galleria') { location.replace('galleria.html'); return; }
+  preparaMobile();
+  const { nome, vaiA } = schermataDaIndirizzo();
+  document.body.setAttribute('data-schermata', nome);
+  // voce attiva (aria-current)
+  voci.forEach(a => {
+    const attiva = a.hash === '#' + (vaiA || nome);
+    if (attiva) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  // il video della copertina gira solo nella home
+  if (videoHome) {
+    if (nome === 'home' && !menoMovimento.matches) videoHome.play().catch(() => {}); else videoHome.pause();
+  }
+  if (vaiA) document.getElementById('titolo-' + vaiA).scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, 0);
+  // il focus passa al titolo della schermata appena aperta
+  const titolo = vaiA ? document.getElementById('titolo-contatti')
+    : (nome === 'home' ? document.querySelector('.nome') : document.getElementById('titolo-' + nome));   // (prima il selettore trovava sempre il titolo di Biografia)
+  if (titolo) { titolo.setAttribute('tabindex', '-1'); if (conDissolvenza) titolo.focus({ preventScroll: true }); }
+  if (conDissolvenza) {
+    principale.classList.remove('dissolvenza'); piede.classList.remove('dissolvenza');
+    void principale.offsetWidth;                         // riavvia l'animazione
+    principale.classList.add('dissolvenza'); piede.classList.add('dissolvenza');
+  }
+  controllaScuro();
+}
+
+/* HOME in alto a sinistra diventa bianca quando è sopra i Contatti (sfondo scuro) */
+function controllaScuro() {
+  const sopra = schermate.matches && getComputedStyle(piede).display !== 'none' &&
+    piede.getBoundingClientRect().top < 44;
+  document.body.classList.toggle('su-scuro', sopra);
+}
+window.addEventListener('scroll', () => { if (schermate.matches) controllaScuro(); }, { passive: true });
+
+window.addEventListener('hashchange', () => mostraSchermata(true));
+window.addEventListener('pageshow', e => { if (e.persisted) mostraSchermata(false); });
+schermate.addEventListener('change', () => {
+  if (schermate.matches) mostraSchermata(false); else disfaiMobile();
+});
+mostraSchermata(false);

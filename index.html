@@ -60,6 +60,17 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <script>
+    /* Solo telefono: sceglie subito la schermata da mostrare, prima che la pagina compaia
+       (così non si vede per un attimo tutto il contenuto e poi il "salto"). Sopra i 767px non fa nulla. */
+    (function () {
+      if (!matchMedia('(max-width: 767px)').matches) return;
+      var n = location.hash.slice(1);
+      if (n === 'contatti') n = 'rassegna';
+      if (['home', 'biografia', 'spettacoli', 'progetti', 'rassegna'].indexOf(n) < 0) n = 'home';
+      document.body.setAttribute('data-schermata', n);
+    })();
+  </script>
 
   <a class="salta" href="#contenuto">Salta al contenuto</a>
 
@@ -96,7 +107,7 @@
   <main class="tela" id="contenuto" tabindex="-1">
 
     <!-- ===================== APERTURA ===================== -->
-    <section class="apertura" aria-label="Presentazione">
+    <section class="apertura" data-schermata="home" aria-label="Presentazione">
       <div class="zona" id="home" style="--y:0; --h:700"></div>
       <div class="el sfondo-rosso" aria-hidden="true"></div>
 
@@ -129,7 +140,7 @@
     <div class="el linea-verticale" aria-hidden="true"></div>
 
     <!-- ===================== BIOGRAFIA ===================== -->
-    <section aria-labelledby="titolo-biografia">
+    <section data-schermata="biografia" aria-labelledby="titolo-biografia">
       <div class="zona" id="biografia" style="--y:705; --h:1239"></div>
       <h2 class="titolo" id="titolo-biografia">
         <span class="posa" style="--x:281; --b:764; --w:212">BIOGRAFIA</span>
@@ -167,13 +178,13 @@
     </section>
 
     <!-- Colonna rossa A, con i versi scritti a mano da Sofia -->
-    <aside class="el colonna" style="--x:1023; --y:609; --w:323; --h:1260">
+    <aside class="el colonna" data-schermata="biografia" style="--x:1023; --y:609; --w:323; --h:1260">
       <img class="versi" src="assets/versi-1.png" width="562" height="431" style="--x:20; --y:51; --w:270"
            alt="Mi chiedi di essere quercia – di crescere alta ma sapresti del tempo che ha voluto la terra a passare l’inverno a salvare i germogli">
     </aside>
 
     <!-- ===================== SPETTACOLI ===================== -->
-    <section aria-labelledby="titolo-spettacoli">
+    <section data-schermata="spettacoli" aria-labelledby="titolo-spettacoli">
       <div class="zona" id="spettacoli" style="--y:1944; --h:1634"></div>
       <h2 class="titolo" id="titolo-spettacoli">
         <span class="posa" style="--x:275; --b:2008; --w:241">SPETTACOLI</span>
@@ -230,13 +241,13 @@
     </section>
 
     <!-- Colonna rossa B, con i versi scritti a mano da Sofia -->
-    <aside class="el colonna" style="--x:1031; --y:3577; --w:322; --h:1388">
+    <aside class="el colonna" data-schermata="progetti" style="--x:1031; --y:3577; --w:322; --h:1388">
       <img class="versi" src="assets/versi-2.png" width="565" height="277" style="--x:27; --y:1226; --w:257"
            alt="Tu, questa campagna la guarderesti da fuori non coglieresti neppure un fiore.">
     </aside>
 
     <!-- ===================== PROGETTI E FORMAT ===================== -->
-    <section aria-labelledby="titolo-progetti">
+    <section data-schermata="progetti" aria-labelledby="titolo-progetti">
       <div class="zona" id="progetti" style="--y:3578; --h:1417"></div>
       <h2 class="titolo" id="titolo-progetti">
         <span class="posa" style="--x:275; --b:3640; --w:199">PROGETTI</span>
@@ -269,7 +280,7 @@
     </section>
 
     <!-- ===================== RASSEGNA STAMPA ===================== -->
-    <section aria-labelledby="titolo-rassegna">
+    <section data-schermata="rassegna" aria-labelledby="titolo-rassegna">
       <div class="zona" id="rassegna" style="--y:4995; --h:849"></div>
       <h2 class="titolo" id="titolo-rassegna">
         <span class="posa" style="--x:298; --b:5055; --w:218">RASSEGNA</span>
@@ -327,7 +338,7 @@
   <!-- ===================== CONTATTI: fascia finale, larga quanto lo schermo ===================== -->
   <!-- CONTATTI: per cambiarli modifica sia l'indirizzo in href="..." sia la scritta visibile.
            L'indirizzo Instagram compare anche nell'icona del menu, in cima al file. -->
-  <footer class="piede" id="contatti" aria-labelledby="titolo-contatti">
+  <footer class="piede" id="contatti" data-schermata="rassegna" aria-labelledby="titolo-contatti">
     <div class="interno">
       <h2 id="titolo-contatti">CONTATTI</h2>
       <ul>
