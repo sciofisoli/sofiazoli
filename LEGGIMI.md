@@ -123,7 +123,7 @@ Per pubblicare si caricano solo: `index.html`, `galleria.html`, `404.html`, `css
 
 ## Versione telefono (larghezza sotto i 768 px)
 
-Sul telefono il sito funziona diversamente dal desktop: una **home con il menu** e una **schermata separata per ogni voce** (`#home`, `#biografia`, `#spettacoli`, `#progetti`, `#rassegna`, `#contatti`). Contatti sta in fondo alla schermata Rassegna stampa. "Galleria" apre direttamente `galleria.html`. In alto a sinistra c'è il piccolo tasto **HOME**.
+Sul telefono il sito funziona diversamente dal desktop: una **home con il menu** e una **schermata separata per ogni voce** (`#home`, `#biografia`, `#spettacoli`, `#progetti`, `#rassegna`, `#contatti`). Rassegna stampa e Contatti sono due schermate distinte. "Galleria" apre direttamente `galleria.html`. In alto a sinistra c'è il piccolo tasto **HOME**.
 Il desktop (da 768 px in su) non cambia. Il codice del telefono è nelle sezioni "Mobile (wireframe telefono)" di `css/style.css`, `js/script.js` e `js/galleria.js`.
 
 - **Aggiungere un articolo in Rassegna stampa:** in `index.html`, dentro `#elenco-rassegna`, copiare un `<li>` esistente e cambiare testata, data (se presente), titolo e link. Vale sia per il telefono sia per il desktop.

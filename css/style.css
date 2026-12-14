@@ -524,7 +524,7 @@ dialog.grande .succ { right: 8px; top: 50%; transform: translateY(-50%); }
 /* =========================================================
    10. MOBILE (wireframe telefono) – sotto i 768px
    Una "schermata" alla volta: Home, Biografia, Spettacoli,
-   Progetti e Format, Rassegna stampa (con Contatti sotto).
+   Progetti e Format, Rassegna stampa, Contatti.
    Quale schermata si vede lo decide lo script (body[data-schermata]).
    Misure in percentuale della larghezza dello schermo (vw).
    ========================================================= */
@@ -552,11 +552,12 @@ dialog.grande .succ { right: 8px; top: 50%; transform: translateY(-50%); }
   body[data-schermata="spettacoli"] [data-schermata="spettacoli"] { display: block; }
   body[data-schermata="progetti"] [data-schermata="progetti"] { display: block; }
   body[data-schermata="rassegna"] [data-schermata="rassegna"] { display: block; }
+  body[data-schermata="contatti"] [data-schermata="contatti"] { display: block; }
   body[data-schermata="biografia"] section[data-schermata="biografia"],
   body[data-schermata="spettacoli"] section[data-schermata="spettacoli"],
   body[data-schermata="progetti"] section[data-schermata="progetti"],
   body[data-schermata="rassegna"] section[data-schermata="rassegna"] { display: grid; }
-  body[data-schermata="rassegna"] footer[data-schermata="rassegna"] { display: flex; }
+  body[data-schermata="contatti"] footer[data-schermata="contatti"] { display: flex; }
 
   /* dissolvenza breve quando cambia schermata (assente con "meno movimento") */
   @media (prefers-reduced-motion: no-preference) {
@@ -701,7 +702,7 @@ dialog.grande .succ { right: 8px; top: 50%; transform: translateY(-50%); }
   .freccette svg { width: 30px; height: 21px; }
   .foto.el.vuoto { display: none; }
 
-  /* -- Contatti: sotto la rassegna, con il video TEDx come sfondo -- */
+  /* -- Contatti: schermata a sé, con il video TEDx come sfondo -- */
   .piede { position: relative; flex-direction: column; justify-content: flex-start; min-height: max(100dvh, 520px); overflow: hidden;
     padding: 56px var(--m) max(18px, env(safe-area-inset-bottom, 0px)); background: #000; color: var(--bianco); font-size: 15px; line-height: 1.4; scroll-margin-top: 0; }
   .piede .foto { position: absolute; inset: 0; z-index: 0; width: auto; height: auto; margin: 0; border: 0; }

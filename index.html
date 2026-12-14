@@ -81,8 +81,7 @@
     (function () {
       if (!matchMedia('(max-width: 767px)').matches) return;
       var n = location.hash.slice(1);
-      if (n === 'contatti') n = 'rassegna';
-      if (['home', 'biografia', 'spettacoli', 'progetti', 'rassegna'].indexOf(n) < 0) n = 'home';
+      if (['home', 'biografia', 'spettacoli', 'progetti', 'rassegna', 'contatti'].indexOf(n) < 0) n = 'home';
       document.body.setAttribute('data-schermata', n);
     })();
   </script>
@@ -355,7 +354,7 @@
   <!-- ===================== CONTATTI: fascia finale, larga quanto lo schermo ===================== -->
   <!-- CONTATTI: per cambiarli modifica sia l'indirizzo in href="..." sia la scritta visibile.
            L'indirizzo Instagram compare anche nell'icona del menu, in cima al file. -->
-  <footer class="piede" id="contatti" data-schermata="rassegna" aria-labelledby="titolo-contatti">
+  <footer class="piede" id="contatti" data-schermata="contatti" aria-labelledby="titolo-contatti">
     <div class="interno">
       <h2 id="titolo-contatti">CONTATTI</h2>
       <ul>

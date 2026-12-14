@@ -498,7 +498,7 @@ const controlloVideo = (() => {
     if (!telefono() || !consentiti()) return;
     const a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
-    const nome = a.hash.slice(1) === 'contatti' ? 'rassegna' : a.hash.slice(1);
+    const nome = a.hash.slice(1);
     if (!NOMI_SCHERMATE.includes(nome)) return;
     gestoFatto = true; stato.forEach(s => { s.rifiutato = false; });
     inOrdine(tutti.filter(v => schermataDi(v) === nome)).slice(0, 2).forEach(v => {
@@ -526,13 +526,13 @@ const controlloVideo = (() => {
 /* =========================================================
    5. MOBILE (wireframe telefono) – sotto i 768px
    Sul telefono il sito è fatto di "schermate": Home, Biografia,
-   Spettacoli, Progetti e Format, Rassegna stampa (con i Contatti
-   sotto). Se ne vede una sola, scelta con l'indirizzo:
+   Spettacoli, Progetti e Format, Rassegna stampa e Contatti.
+   Se ne vede una sola, scelta con l'indirizzo:
    index.html#biografia, #spettacoli, #progetti, #rassegna, #contatti.
    La voce Galleria apre la pagina galleria.html.
    Sopra i 767px questa sezione non fa nulla.
    ========================================================= */
-const NOMI_SCHERMATE = ['home', 'biografia', 'spettacoli', 'progetti', 'rassegna'];
+const NOMI_SCHERMATE = ['home', 'biografia', 'spettacoli', 'progetti', 'rassegna', 'contatti'];
 const principale = document.querySelector('main');
 const piede = document.getElementById('contatti');
 const voceGalleria = voci.find(a => a.getAttribute('data-originale') === '#galleria' || a.hash === '#galleria');
@@ -596,7 +596,6 @@ function disfaiMobile() {
 /* Quale schermata chiede l'indirizzo? */
 function schermataDaIndirizzo() {
   const nome = location.hash.slice(1);
-  if (nome === 'contatti') return { nome: 'rassegna', vaiA: 'contatti' };
   if (NOMI_SCHERMATE.includes(nome)) return { nome };
   return { nome: 'home' };
 }
@@ -605,20 +604,18 @@ function mostraSchermata(conDissolvenza) {
   if (!schermate.matches) return;
   if (location.hash === '#galleria') { location.replace('galleria.html'); return; }
   preparaMobile();
-  const { nome, vaiA } = schermataDaIndirizzo();
+  const { nome } = schermataDaIndirizzo();
   document.body.setAttribute('data-schermata', nome);
   // voce attiva (aria-current)
   voci.forEach(a => {
-    const attiva = a.hash === '#' + (vaiA || nome);
+    const attiva = a.hash === '#' + nome;
     if (attiva) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
   // i video: li decide il punto di controllo della sezione 6 (parte solo quelli di questa schermata)
   controlloVideo.schermata(nome);
-  if (vaiA) document.getElementById('titolo-' + vaiA).scrollIntoView({ block: 'start' });
-  else window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
   // il focus passa al titolo della schermata appena aperta
-  const titolo = vaiA ? document.getElementById('titolo-contatti')
-    : (nome === 'home' ? document.querySelector('.nome') : document.getElementById('titolo-' + nome));   // (prima il selettore trovava sempre il titolo di Biografia)
+  const titolo = (nome === 'home' ? document.querySelector('.nome') : document.getElementById('titolo-' + nome));   // (prima il selettore trovava sempre il titolo di Biografia)
   if (titolo) { titolo.setAttribute('tabindex', '-1'); if (conDissolvenza) titolo.focus({ preventScroll: true }); }
   if (conDissolvenza) {
     principale.classList.remove('dissolvenza'); piede.classList.remove('dissolvenza');
