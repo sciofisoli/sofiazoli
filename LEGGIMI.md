@@ -95,13 +95,10 @@ Se cambi una parola, cambia anche `--w` in proporzione (più lettere = numero pi
 ## Cose da sapere
 - Colori: sono all'inizio di `css/style.css`.
 
-## Quando ci sarà il dominio
-Nel `<head>` di `index.html` e `galleria.html` c'è un commento "DA AGGIUNGERE QUANDO C'È IL DOMINIO".
-Vanno aggiunte tre righe (con l'indirizzo vero al posto di `https://DOMINIO/`):
-`<link rel="canonical" href="https://DOMINIO/">`, `<meta property="og:url" content="https://DOMINIO/">`
-e `<meta property="og:image" content="https://DOMINIO/assets/anteprima.jpg">`
-(per la galleria l'indirizzo della pagina è `https://DOMINIO/galleria.html`).
-Poi si crea `sitemap.xml` e si aggiunge a `robots.txt` la riga `Sitemap: https://DOMINIO/sitemap.xml`.
+## Dominio e Google
+Il dominio è `https://sofiazoli.it` (senza www). In `index.html` e `galleria.html` ci sono link canonico, `og:url` e `og:image`;
+`robots.txt` e `sitemap.xml` sono nella cartella principale. Se il dominio cambia, vanno cambiati questi indirizzi.
+Se si aggiunge una pagina nuova, va aggiunta anche in `sitemap.xml`.
 
 ## Altre pagine e funzioni
 - `404.html`: pagina mostrata quando un indirizzo non esiste (funziona solo online, con il sito pubblicato).
